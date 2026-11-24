@@ -91,6 +91,8 @@ def main():
     ap.add_argument('--layers', type=int, required=True)
     ap.add_argument('--heads', type=int, required=True)
     ap.add_argument('--seed', type=int, default=42)
+    ap.add_argument('--dim', type=int, default=128,
+                    help='d_model; width ablation only. ff_dim is scaled to 3*dim (128 -> 384).')
     ap.add_argument('--output-dir', required=True)
     ap.add_argument('--project-root', default='.',
                     help='folder holding data/experiment_345_seed42, data/processed_full, results/, src/')
@@ -115,7 +117,8 @@ def main():
     for k, v in FIXED.items():
         if CFG[k] != v:
             raise RuntimeError(f'Notebook CFG[{k}]={CFG[k]} differs from fixed {v}')
-    CFG.update(layers=args.layers, heads=args.heads, seed=args.seed)   # before MODEL_CFG
+    CFG.update(layers=args.layers, heads=args.heads, seed=args.seed,
+               dim=args.dim, ff_dim=3 * args.dim)                     # before MODEL_CFG
     ns['seed_all'](CFG['seed'])
     ns['OUTPUT_DIR'] = out
     ns['RUN_FINAL_TEST'] = RUN_FINAL_TEST
@@ -126,13 +129,14 @@ def main():
         exec(compile(cells[5], 'nb_cell_5', 'exec'), ns)   # memory-mapped train/valid splits
     exec(compile(cells[7], 'nb_cell_7', 'exec'), ns)       # MODEL_CFG from CFG; builds model
     assert ns['MODEL_CFG']['layers'] == args.layers and ns['MODEL_CFG']['heads'] == args.heads
+    assert ns['MODEL_CFG']['dim'] == args.dim and ns['MODEL_CFG']['ff_dim'] == 3 * args.dim
     exec(compile(cells[9], 'nb_cell_9', 'exec'), ns)       # synthetic checks, then fresh model
     exec(compile(cells[11], 'nb_cell_11', 'exec'), ns)     # run_epoch, train_local
 
     params = sum(p.numel() for p in ns['model'].parameters() if p.requires_grad)
     dev = ns['DEVICE']
     info = dict(
-        mode=args.mode, layers=args.layers, heads=args.heads, seed=args.seed,
+        mode=args.mode, layers=args.layers, heads=args.heads, dim=args.dim, ff_dim=3 * args.dim, seed=args.seed,
         cache_sampling_seed=42, cfg=dict(CFG), model_cfg=dict(ns['MODEL_CFG']),
         trainable_parameters=params, git=git_commit(),
         code_reuse='hash-checked import (exec of archived notebook cells 1,3,5,7,9,11)',
@@ -145,7 +149,7 @@ def main():
         project_root=str(root), slurm_job_id=os.environ.get('SLURM_JOB_ID'),
         slurm_array_task_id=os.environ.get('SLURM_ARRAY_TASK_ID'),
     )
-    print(json.dumps({k: info[k] for k in ['mode', 'layers', 'heads', 'trainable_parameters',
+    print(json.dumps({k: info[k] for k in ['mode', 'layers', 'heads', 'dim', 'trainable_parameters',
                                             'device', 'gpu', 'precision', 'git']}), flush=True)
 
     if args.mode == 'synthetic':
