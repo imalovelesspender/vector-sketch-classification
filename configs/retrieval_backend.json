@@ -1,0 +1,9 @@
+{
+  "_comment": "Paths are relative to the repository root. Provisional model: 6L/4H/d128 stroke-3 Transformer (Kaggle ablation run L6_H4_D128, best.pt). To switch models: rebuild the database with scripts/build_embedding_db.py, re-run scripts/evaluate_retrieval.py, and update the three paths below.",
+  "checkpoint": "results/retrieval/checkpoints/L6_H4_D128/best.pt",
+  "database": "results/retrieval/db_L6_H4_D128",
+  "cache_root": "results/retrieval/cache/experiment_345_seed42",
+  "prediction_settings": "docs/experiments/retrieval_L6_H4_D128/prediction_settings.json",
+  "device": "cpu",
+  "cors_origins": ["*"]
+}

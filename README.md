@@ -117,3 +117,11 @@ vector-sketch-classification/
 4. P. Xu et al. *SketchMate: Deep Hashing for Million-Scale Human Sketch
    Retrieval.* CVPR, 2018.
 5. D. Ha and D. Eck. *A Neural Representation of Sketch Drawings.* ICLR, 2018.
+
+## Retrieval backend (FastAPI)
+
+Embedding extraction, a searchable train-set embedding database, top-k cosine retrieval,
+classifier + kNN label prediction and an HTTP API for the drawing frontend.
+Code: `src/retrieval/`, `src/api/app.py`, `scripts/build_embedding_db.py`,
+`scripts/evaluate_retrieval.py`. API reference, integration guide and measured
+validation results: [`docs/RETRIEVAL_BACKEND.md`](docs/RETRIEVAL_BACKEND.md).

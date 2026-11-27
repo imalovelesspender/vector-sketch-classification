@@ -1,0 +1,94 @@
+{
+  "half_B_reported": {
+    "n": 86250,
+    "classifier": {
+      "top1": 78.58,
+      "top5": 95.0
+    },
+    "knn": {
+      "top1": 77.49,
+      "top5": 92.95,
+      "k": 20,
+      "temperature": 0.05
+    },
+    "fused": {
+      "top1": 79.21,
+      "top5": 95.02,
+      "k": 10,
+      "temperature": 0.02,
+      "alpha": 0.3
+    },
+    "retrieval": {
+      "P@1": 72.12,
+      "P@5": 70.32,
+      "P@10": 69.15,
+      "P@20": 67.8,
+      "P@50": 65.6,
+      "P@100": 63.61,
+      "hit@1": 72.12,
+      "hit@5": 88.39,
+      "hit@10": 91.76,
+      "mAP@100": 67.95
+    }
+  },
+  "selected": {
+    "knn": {
+      "k": 20,
+      "temperature": 0.05,
+      "alpha": 1.0,
+      "acc_A": 0.7719188405797102,
+      "acc_B": 0.7748521739130435
+    },
+    "fused": {
+      "k": 10,
+      "temperature": 0.02,
+      "alpha": 0.3,
+      "acc_A": 0.7911420289855072,
+      "acc_B": 0.792104347826087
+    }
+  },
+  "canvas_path_check": {
+    "n": 6900,
+    "note": "half-B validation sketches rendered to 400-px polylines and re-preprocessed",
+    "classifier_top1_cached_input": 78.88,
+    "classifier_top1_canvas_path": 78.0,
+    "agreement_with_cached": 93.97,
+    "median_len_cached": 47.0,
+    "median_len_canvas": 41.0
+  },
+  "latency_single_query": {
+    "model_device": "cpu",
+    "search_device": "mps",
+    "torch_threads": 6,
+    "preprocess_ms": {
+      "mean": 0.74,
+      "p50": 0.68,
+      "p95": 1.35,
+      "n": 500
+    },
+    "embed_ms": {
+      "mean": 4.83,
+      "p50": 4.7,
+      "p95": 7.13,
+      "n": 500
+    },
+    "predict_ms": {
+      "mean": 15.02,
+      "p50": 13.96,
+      "p95": 21.79,
+      "n": 500
+    },
+    "retrieve_top5_ms": {
+      "mean": 15.21,
+      "p50": 14.68,
+      "p95": 20.74,
+      "n": 500
+    },
+    "total_ms": {
+      "mean": 35.8,
+      "p50": 34.77,
+      "p95": 45.02,
+      "n": 500
+    }
+  }
+}

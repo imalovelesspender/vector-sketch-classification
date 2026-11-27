@@ -1,0 +1,224 @@
+{
+  "split": "valid",
+  "queries": 172500,
+  "database_size": 1725000,
+  "database_split": "train",
+  "model": {
+    "architecture": "stroke3_transformer",
+    "checkpoint": "~/Desktop/11785 Intro to dl/785 project/kaggle_outputs/stroke3_ablation_v1/vsc/runs/L6_H4_D128/best.pt",
+    "checkpoint_sha256": "519c8be8a772575764b8be3f4395082408435dc9ccbe10c90d307731ed4c1cd2",
+    "config": {
+      "seed": 42,
+      "epochs": 10,
+      "batch_size": 128,
+      "lr": 0.0003,
+      "weight_decay": 0.01,
+      "warmup_fraction": 0.05,
+      "grad_clip": 1.0,
+      "dim": 128,
+      "heads": 4,
+      "layers": 6,
+      "ff_dim": 384,
+      "dropout": 0.1,
+      "max_length": 250
+    },
+    "embedding_dim": 128,
+    "num_classes": 345,
+    "max_length": 250,
+    "device": "cpu",
+    "epoch": 10,
+    "best_acc": 0.7850956521739131
+  },
+  "protocol": "kNN/fusion settings chosen on validation half A (per-class random half, seed 0); half B is the reported number. Checkpoint epoch was selected on full validation accuracy.",
+  "half_B_reported": {
+    "n": 86250,
+    "classifier": {
+      "top1": 78.58,
+      "top5": 95.0
+    },
+    "knn": {
+      "top1": 77.49,
+      "top5": 92.95,
+      "k": 20,
+      "temperature": 0.05
+    },
+    "fused": {
+      "top1": 79.21,
+      "top5": 95.02,
+      "k": 10,
+      "temperature": 0.02,
+      "alpha": 0.3
+    },
+    "retrieval": {
+      "P@1": 72.12,
+      "P@5": 70.32,
+      "P@10": 69.15,
+      "P@20": 67.8,
+      "P@50": 65.6,
+      "P@100": 63.61,
+      "hit@1": 72.12,
+      "hit@5": 88.39,
+      "hit@10": 91.76,
+      "mAP@100": 67.95
+    }
+  },
+  "half_A_tuning": {
+    "n": 86250,
+    "classifier": {
+      "top1": 78.47,
+      "top5": 94.96
+    },
+    "knn": {
+      "top1": 77.19,
+      "top5": 93.02,
+      "k": 20,
+      "temperature": 0.05
+    },
+    "fused": {
+      "top1": 79.11,
+      "top5": 95.07,
+      "k": 10,
+      "temperature": 0.02,
+      "alpha": 0.3
+    },
+    "retrieval": {
+      "P@1": 72.33,
+      "P@5": 70.12,
+      "P@10": 68.97,
+      "P@20": 67.62,
+      "P@50": 65.48,
+      "P@100": 63.5,
+      "hit@1": 72.33,
+      "hit@5": 88.24,
+      "hit@10": 91.78,
+      "mAP@100": 67.82
+    }
+  },
+  "full_split": {
+    "n": 172500,
+    "classifier": {
+      "top1": 78.52,
+      "top5": 94.98
+    },
+    "knn": {
+      "top1": 77.34,
+      "top5": 92.99,
+      "k": 20,
+      "temperature": 0.05
+    },
+    "fused": {
+      "top1": 79.16,
+      "top5": 95.04,
+      "k": 10,
+      "temperature": 0.02,
+      "alpha": 0.3
+    },
+    "retrieval": {
+      "P@1": 72.22,
+      "P@5": 70.22,
+      "P@10": 69.06,
+      "P@20": 67.71,
+      "P@50": 65.54,
+      "P@100": 63.55,
+      "hit@1": 72.22,
+      "hit@5": 88.32,
+      "hit@10": 91.77,
+      "mAP@100": 67.89
+    }
+  },
+  "selected": {
+    "knn": {
+      "k": 20,
+      "temperature": 0.05,
+      "alpha": 1.0,
+      "acc_A": 0.7719188405797102,
+      "acc_B": 0.7748521739130435
+    },
+    "fused": {
+      "k": 10,
+      "temperature": 0.02,
+      "alpha": 0.3,
+      "acc_A": 0.7911420289855072,
+      "acc_B": 0.792104347826087
+    }
+  },
+  "default_knn_k10_t005": {
+    "acc_B": 77.18
+  },
+  "canvas_path_check": {
+    "n": 6900,
+    "note": "half-B validation sketches rendered to 400-px polylines and re-preprocessed",
+    "classifier_top1_cached_input": 78.88,
+    "classifier_top1_canvas_path": 78.0,
+    "agreement_with_cached": 93.97,
+    "median_len_cached": 47.0,
+    "median_len_canvas": 41.0
+  },
+  "latency_single_query": {
+    "model_device": "cpu",
+    "search_device": "mps",
+    "torch_threads": 6,
+    "preprocess_ms": {
+      "mean": 0.74,
+      "p50": 0.68,
+      "p95": 1.35,
+      "n": 500
+    },
+    "embed_ms": {
+      "mean": 4.83,
+      "p50": 4.7,
+      "p95": 7.13,
+      "n": 500
+    },
+    "predict_ms": {
+      "mean": 15.02,
+      "p50": 13.96,
+      "p95": 21.79,
+      "n": 500
+    },
+    "retrieve_top5_ms": {
+      "mean": 15.21,
+      "p50": 14.68,
+      "p95": 20.74,
+      "n": 500
+    },
+    "total_ms": {
+      "mean": 35.8,
+      "p50": 34.77,
+      "p95": 45.02,
+      "n": 500
+    }
+  },
+  "latency_single_query_cpu_search": {
+    "preprocess_ms": {
+      "mean": 0.61,
+      "p50": 0.56,
+      "p95": 1.06,
+      "n": 200
+    },
+    "embed_ms": {
+      "mean": 3.19,
+      "p50": 3.12,
+      "p95": 4.22,
+      "n": 200
+    },
+    "predict_ms": {
+      "mean": 25.37,
+      "p50": 24.89,
+      "p95": 27.98,
+      "n": 200
+    },
+    "retrieve_top5_ms": {
+      "mean": 25.64,
+      "p50": 25.19,
+      "p95": 28.34,
+      "n": 200
+    },
+    "total_ms": {
+      "mean": 54.81,
+      "p50": 53.89,
+      "p95": 60.24,
+      "n": 200
+    }
+  }
+}

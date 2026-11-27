@@ -1,0 +1,16 @@
+{
+  "endpoint": "/query (k=5, strokes included)",
+  "n": 300,
+  "client_round_trip_ms": {
+    "mean": 33.01,
+    "p50": 32.6,
+    "p95": 36.9
+  },
+  "server_processing_ms": {
+    "mean": 30.25,
+    "p50": 29.8,
+    "p95": 33.6
+  },
+  "label_correct_in_sample": 77.33,
+  "note": "sequential requests from the same machine; validation sketches"
+}
