@@ -153,6 +153,7 @@ if not cache_ok(CACHE):
     if found:
         if CACHE.is_symlink() or CACHE.exists():
             shutil.rmtree(CACHE) if CACHE.is_dir() and not CACHE.is_symlink() else CACHE.unlink()
+        CACHE.parent.mkdir(parents=True, exist_ok=True)
         CACHE.symlink_to(found[0], target_is_directory=True)
         print('Using verified cache from input:', found[0])
 
