@@ -1,0 +1,23 @@
+{
+  "model": "transformer_geometry5_depth6",
+  "selected_epoch": 15,
+  "samples": 172500,
+  "classes": 345,
+  "test_per_class": 500,
+  "correct": 140370,
+  "top5_correct": 165517,
+  "top1": 0.8137391304347826,
+  "top5": 0.9595188405797102,
+  "loss": 0.6917490632941757,
+  "seconds": 9.579400599992368,
+  "device": "cuda",
+  "precision": "bfloat16 autocast",
+  "parameters": 1037913,
+  "validation_top1": 0.8134202898550724,
+  "checkpoint_sha256": "118ecd130897759cc9bca9ab0f27f58ad6e5a3b690492b246756f184105c4856",
+  "test_manifest_sha256": "05994aca35d91fa2ff47e298233563001db5e6d1286d297b361a9be318509eed",
+  "selected_validation_reproduced": true,
+  "test_used_for_model_selection": false,
+  "note": "One validation-selected checkpoint tested; no other models ranked using test.",
+  "evaluated_utc": "2026-11-28T19:21:49.461222+00:00"
+}

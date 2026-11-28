@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "prediction_count": 172500,
+  "correct": 140370,
+  "top5_correct": 165517,
+  "independent_prediction_recount_matches_metrics": true,
+  "confusion_matrix_recount_matches": true,
+  "unique_test_ids": true,
+  "each_class_has_500_test_samples": true,
+  "selected_weight_hash_verified": true,
+  "test_data_manifest_hash_verified": true,
+  "validation_checkpoint_reproduced": true,
+  "test_used_for_model_selection": false,
+  "evaluation_source_sha256": "cc9e93ed1bec86253241d97b143e02eca208e064b0361a926e31d7c64ca784a8",
+  "local_evidence_sha256": {
+    "predictions.npz": "a11805a0ded6a6495b2bdb6a43e32b43ba38f108d1c008dd91ebb2f58d236b71",
+    "confusion_counts.npy": "8e7187eb3cc89bd490ef7502e7b4a484092727d734a051a08b696871c03cbd8a",
+    "metrics_test.json": "0fbf9e7de1b8e2c95176fe51301a37f27f6fa0e51f36bac1461a1519b7be1b35"
+  }
+}

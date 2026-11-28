@@ -1,0 +1,2417 @@
+[
+  {
+    "category": "The Eiffel Tower",
+    "label": 0,
+    "samples": 500,
+    "correct": 470,
+    "top1": 0.94
+  },
+  {
+    "category": "The Great Wall of China",
+    "label": 1,
+    "samples": 500,
+    "correct": 325,
+    "top1": 0.65
+  },
+  {
+    "category": "The Mona Lisa",
+    "label": 2,
+    "samples": 500,
+    "correct": 466,
+    "top1": 0.932
+  },
+  {
+    "category": "aircraft carrier",
+    "label": 3,
+    "samples": 500,
+    "correct": 235,
+    "top1": 0.47
+  },
+  {
+    "category": "airplane",
+    "label": 4,
+    "samples": 500,
+    "correct": 430,
+    "top1": 0.86
+  },
+  {
+    "category": "alarm clock",
+    "label": 5,
+    "samples": 500,
+    "correct": 453,
+    "top1": 0.906
+  },
+  {
+    "category": "ambulance",
+    "label": 6,
+    "samples": 500,
+    "correct": 364,
+    "top1": 0.728
+  },
+  {
+    "category": "angel",
+    "label": 7,
+    "samples": 500,
+    "correct": 473,
+    "top1": 0.946
+  },
+  {
+    "category": "animal migration",
+    "label": 8,
+    "samples": 500,
+    "correct": 358,
+    "top1": 0.716
+  },
+  {
+    "category": "ant",
+    "label": 9,
+    "samples": 500,
+    "correct": 457,
+    "top1": 0.914
+  },
+  {
+    "category": "anvil",
+    "label": 10,
+    "samples": 500,
+    "correct": 438,
+    "top1": 0.876
+  },
+  {
+    "category": "apple",
+    "label": 11,
+    "samples": 500,
+    "correct": 465,
+    "top1": 0.93
+  },
+  {
+    "category": "arm",
+    "label": 12,
+    "samples": 500,
+    "correct": 416,
+    "top1": 0.832
+  },
+  {
+    "category": "asparagus",
+    "label": 13,
+    "samples": 500,
+    "correct": 383,
+    "top1": 0.766
+  },
+  {
+    "category": "axe",
+    "label": 14,
+    "samples": 500,
+    "correct": 404,
+    "top1": 0.808
+  },
+  {
+    "category": "backpack",
+    "label": 15,
+    "samples": 500,
+    "correct": 429,
+    "top1": 0.858
+  },
+  {
+    "category": "banana",
+    "label": 16,
+    "samples": 500,
+    "correct": 403,
+    "top1": 0.806
+  },
+  {
+    "category": "bandage",
+    "label": 17,
+    "samples": 500,
+    "correct": 431,
+    "top1": 0.862
+  },
+  {
+    "category": "barn",
+    "label": 18,
+    "samples": 500,
+    "correct": 402,
+    "top1": 0.804
+  },
+  {
+    "category": "baseball",
+    "label": 19,
+    "samples": 500,
+    "correct": 408,
+    "top1": 0.816
+  },
+  {
+    "category": "baseball bat",
+    "label": 20,
+    "samples": 500,
+    "correct": 434,
+    "top1": 0.868
+  },
+  {
+    "category": "basket",
+    "label": 21,
+    "samples": 500,
+    "correct": 387,
+    "top1": 0.774
+  },
+  {
+    "category": "basketball",
+    "label": 22,
+    "samples": 500,
+    "correct": 401,
+    "top1": 0.802
+  },
+  {
+    "category": "bat",
+    "label": 23,
+    "samples": 500,
+    "correct": 396,
+    "top1": 0.792
+  },
+  {
+    "category": "bathtub",
+    "label": 24,
+    "samples": 500,
+    "correct": 394,
+    "top1": 0.788
+  },
+  {
+    "category": "beach",
+    "label": 25,
+    "samples": 500,
+    "correct": 422,
+    "top1": 0.844
+  },
+  {
+    "category": "bear",
+    "label": 26,
+    "samples": 500,
+    "correct": 217,
+    "top1": 0.434
+  },
+  {
+    "category": "beard",
+    "label": 27,
+    "samples": 500,
+    "correct": 379,
+    "top1": 0.758
+  },
+  {
+    "category": "bed",
+    "label": 28,
+    "samples": 500,
+    "correct": 406,
+    "top1": 0.812
+  },
+  {
+    "category": "bee",
+    "label": 29,
+    "samples": 500,
+    "correct": 454,
+    "top1": 0.908
+  },
+  {
+    "category": "belt",
+    "label": 30,
+    "samples": 500,
+    "correct": 405,
+    "top1": 0.81
+  },
+  {
+    "category": "bench",
+    "label": 31,
+    "samples": 500,
+    "correct": 331,
+    "top1": 0.662
+  },
+  {
+    "category": "bicycle",
+    "label": 32,
+    "samples": 500,
+    "correct": 427,
+    "top1": 0.854
+  },
+  {
+    "category": "binoculars",
+    "label": 33,
+    "samples": 500,
+    "correct": 418,
+    "top1": 0.836
+  },
+  {
+    "category": "bird",
+    "label": 34,
+    "samples": 500,
+    "correct": 276,
+    "top1": 0.552
+  },
+  {
+    "category": "birthday cake",
+    "label": 35,
+    "samples": 500,
+    "correct": 350,
+    "top1": 0.7
+  },
+  {
+    "category": "blackberry",
+    "label": 36,
+    "samples": 500,
+    "correct": 344,
+    "top1": 0.688
+  },
+  {
+    "category": "blueberry",
+    "label": 37,
+    "samples": 500,
+    "correct": 337,
+    "top1": 0.674
+  },
+  {
+    "category": "book",
+    "label": 38,
+    "samples": 500,
+    "correct": 457,
+    "top1": 0.914
+  },
+  {
+    "category": "boomerang",
+    "label": 39,
+    "samples": 500,
+    "correct": 424,
+    "top1": 0.848
+  },
+  {
+    "category": "bottlecap",
+    "label": 40,
+    "samples": 500,
+    "correct": 346,
+    "top1": 0.692
+  },
+  {
+    "category": "bowtie",
+    "label": 41,
+    "samples": 500,
+    "correct": 454,
+    "top1": 0.908
+  },
+  {
+    "category": "bracelet",
+    "label": 42,
+    "samples": 500,
+    "correct": 395,
+    "top1": 0.79
+  },
+  {
+    "category": "brain",
+    "label": 43,
+    "samples": 500,
+    "correct": 419,
+    "top1": 0.838
+  },
+  {
+    "category": "bread",
+    "label": 44,
+    "samples": 500,
+    "correct": 367,
+    "top1": 0.734
+  },
+  {
+    "category": "bridge",
+    "label": 45,
+    "samples": 500,
+    "correct": 421,
+    "top1": 0.842
+  },
+  {
+    "category": "broccoli",
+    "label": 46,
+    "samples": 500,
+    "correct": 421,
+    "top1": 0.842
+  },
+  {
+    "category": "broom",
+    "label": 47,
+    "samples": 500,
+    "correct": 399,
+    "top1": 0.798
+  },
+  {
+    "category": "bucket",
+    "label": 48,
+    "samples": 500,
+    "correct": 380,
+    "top1": 0.76
+  },
+  {
+    "category": "bulldozer",
+    "label": 49,
+    "samples": 500,
+    "correct": 408,
+    "top1": 0.816
+  },
+  {
+    "category": "bus",
+    "label": 50,
+    "samples": 500,
+    "correct": 303,
+    "top1": 0.606
+  },
+  {
+    "category": "bush",
+    "label": 51,
+    "samples": 500,
+    "correct": 366,
+    "top1": 0.732
+  },
+  {
+    "category": "butterfly",
+    "label": 52,
+    "samples": 500,
+    "correct": 475,
+    "top1": 0.95
+  },
+  {
+    "category": "cactus",
+    "label": 53,
+    "samples": 500,
+    "correct": 462,
+    "top1": 0.924
+  },
+  {
+    "category": "cake",
+    "label": 54,
+    "samples": 500,
+    "correct": 297,
+    "top1": 0.594
+  },
+  {
+    "category": "calculator",
+    "label": 55,
+    "samples": 500,
+    "correct": 460,
+    "top1": 0.92
+  },
+  {
+    "category": "calendar",
+    "label": 56,
+    "samples": 500,
+    "correct": 351,
+    "top1": 0.702
+  },
+  {
+    "category": "camel",
+    "label": 57,
+    "samples": 500,
+    "correct": 458,
+    "top1": 0.916
+  },
+  {
+    "category": "camera",
+    "label": 58,
+    "samples": 500,
+    "correct": 449,
+    "top1": 0.898
+  },
+  {
+    "category": "camouflage",
+    "label": 59,
+    "samples": 500,
+    "correct": 286,
+    "top1": 0.572
+  },
+  {
+    "category": "campfire",
+    "label": 60,
+    "samples": 500,
+    "correct": 451,
+    "top1": 0.902
+  },
+  {
+    "category": "candle",
+    "label": 61,
+    "samples": 500,
+    "correct": 437,
+    "top1": 0.874
+  },
+  {
+    "category": "cannon",
+    "label": 62,
+    "samples": 500,
+    "correct": 430,
+    "top1": 0.86
+  },
+  {
+    "category": "canoe",
+    "label": 63,
+    "samples": 500,
+    "correct": 422,
+    "top1": 0.844
+  },
+  {
+    "category": "car",
+    "label": 64,
+    "samples": 500,
+    "correct": 379,
+    "top1": 0.758
+  },
+  {
+    "category": "carrot",
+    "label": 65,
+    "samples": 500,
+    "correct": 469,
+    "top1": 0.938
+  },
+  {
+    "category": "castle",
+    "label": 66,
+    "samples": 500,
+    "correct": 434,
+    "top1": 0.868
+  },
+  {
+    "category": "cat",
+    "label": 67,
+    "samples": 500,
+    "correct": 414,
+    "top1": 0.828
+  },
+  {
+    "category": "ceiling fan",
+    "label": 68,
+    "samples": 500,
+    "correct": 447,
+    "top1": 0.894
+  },
+  {
+    "category": "cell phone",
+    "label": 69,
+    "samples": 500,
+    "correct": 419,
+    "top1": 0.838
+  },
+  {
+    "category": "cello",
+    "label": 70,
+    "samples": 500,
+    "correct": 319,
+    "top1": 0.638
+  },
+  {
+    "category": "chair",
+    "label": 71,
+    "samples": 500,
+    "correct": 449,
+    "top1": 0.898
+  },
+  {
+    "category": "chandelier",
+    "label": 72,
+    "samples": 500,
+    "correct": 413,
+    "top1": 0.826
+  },
+  {
+    "category": "church",
+    "label": 73,
+    "samples": 500,
+    "correct": 417,
+    "top1": 0.834
+  },
+  {
+    "category": "circle",
+    "label": 74,
+    "samples": 500,
+    "correct": 475,
+    "top1": 0.95
+  },
+  {
+    "category": "clarinet",
+    "label": 75,
+    "samples": 500,
+    "correct": 351,
+    "top1": 0.702
+  },
+  {
+    "category": "clock",
+    "label": 76,
+    "samples": 500,
+    "correct": 457,
+    "top1": 0.914
+  },
+  {
+    "category": "cloud",
+    "label": 77,
+    "samples": 500,
+    "correct": 435,
+    "top1": 0.87
+  },
+  {
+    "category": "coffee cup",
+    "label": 78,
+    "samples": 500,
+    "correct": 314,
+    "top1": 0.628
+  },
+  {
+    "category": "compass",
+    "label": 79,
+    "samples": 500,
+    "correct": 428,
+    "top1": 0.856
+  },
+  {
+    "category": "computer",
+    "label": 80,
+    "samples": 500,
+    "correct": 370,
+    "top1": 0.74
+  },
+  {
+    "category": "cookie",
+    "label": 81,
+    "samples": 500,
+    "correct": 459,
+    "top1": 0.918
+  },
+  {
+    "category": "cooler",
+    "label": 82,
+    "samples": 500,
+    "correct": 225,
+    "top1": 0.45
+  },
+  {
+    "category": "couch",
+    "label": 83,
+    "samples": 500,
+    "correct": 444,
+    "top1": 0.888
+  },
+  {
+    "category": "cow",
+    "label": 84,
+    "samples": 500,
+    "correct": 390,
+    "top1": 0.78
+  },
+  {
+    "category": "crab",
+    "label": 85,
+    "samples": 500,
+    "correct": 423,
+    "top1": 0.846
+  },
+  {
+    "category": "crayon",
+    "label": 86,
+    "samples": 500,
+    "correct": 305,
+    "top1": 0.61
+  },
+  {
+    "category": "crocodile",
+    "label": 87,
+    "samples": 500,
+    "correct": 435,
+    "top1": 0.87
+  },
+  {
+    "category": "crown",
+    "label": 88,
+    "samples": 500,
+    "correct": 465,
+    "top1": 0.93
+  },
+  {
+    "category": "cruise ship",
+    "label": 89,
+    "samples": 500,
+    "correct": 419,
+    "top1": 0.838
+  },
+  {
+    "category": "cup",
+    "label": 90,
+    "samples": 500,
+    "correct": 257,
+    "top1": 0.514
+  },
+  {
+    "category": "diamond",
+    "label": 91,
+    "samples": 500,
+    "correct": 456,
+    "top1": 0.912
+  },
+  {
+    "category": "dishwasher",
+    "label": 92,
+    "samples": 500,
+    "correct": 323,
+    "top1": 0.646
+  },
+  {
+    "category": "diving board",
+    "label": 93,
+    "samples": 500,
+    "correct": 306,
+    "top1": 0.612
+  },
+  {
+    "category": "dog",
+    "label": 94,
+    "samples": 500,
+    "correct": 299,
+    "top1": 0.598
+  },
+  {
+    "category": "dolphin",
+    "label": 95,
+    "samples": 500,
+    "correct": 383,
+    "top1": 0.766
+  },
+  {
+    "category": "donut",
+    "label": 96,
+    "samples": 500,
+    "correct": 483,
+    "top1": 0.966
+  },
+  {
+    "category": "door",
+    "label": 97,
+    "samples": 500,
+    "correct": 442,
+    "top1": 0.884
+  },
+  {
+    "category": "dragon",
+    "label": 98,
+    "samples": 500,
+    "correct": 355,
+    "top1": 0.71
+  },
+  {
+    "category": "dresser",
+    "label": 99,
+    "samples": 500,
+    "correct": 400,
+    "top1": 0.8
+  },
+  {
+    "category": "drill",
+    "label": 100,
+    "samples": 500,
+    "correct": 414,
+    "top1": 0.828
+  },
+  {
+    "category": "drums",
+    "label": 101,
+    "samples": 500,
+    "correct": 438,
+    "top1": 0.876
+  },
+  {
+    "category": "duck",
+    "label": 102,
+    "samples": 500,
+    "correct": 352,
+    "top1": 0.704
+  },
+  {
+    "category": "dumbbell",
+    "label": 103,
+    "samples": 500,
+    "correct": 426,
+    "top1": 0.852
+  },
+  {
+    "category": "ear",
+    "label": 104,
+    "samples": 500,
+    "correct": 453,
+    "top1": 0.906
+  },
+  {
+    "category": "elbow",
+    "label": 105,
+    "samples": 500,
+    "correct": 378,
+    "top1": 0.756
+  },
+  {
+    "category": "elephant",
+    "label": 106,
+    "samples": 500,
+    "correct": 408,
+    "top1": 0.816
+  },
+  {
+    "category": "envelope",
+    "label": 107,
+    "samples": 500,
+    "correct": 484,
+    "top1": 0.968
+  },
+  {
+    "category": "eraser",
+    "label": 108,
+    "samples": 500,
+    "correct": 362,
+    "top1": 0.724
+  },
+  {
+    "category": "eye",
+    "label": 109,
+    "samples": 500,
+    "correct": 472,
+    "top1": 0.944
+  },
+  {
+    "category": "eyeglasses",
+    "label": 110,
+    "samples": 500,
+    "correct": 454,
+    "top1": 0.908
+  },
+  {
+    "category": "face",
+    "label": 111,
+    "samples": 500,
+    "correct": 373,
+    "top1": 0.746
+  },
+  {
+    "category": "fan",
+    "label": 112,
+    "samples": 500,
+    "correct": 399,
+    "top1": 0.798
+  },
+  {
+    "category": "feather",
+    "label": 113,
+    "samples": 500,
+    "correct": 393,
+    "top1": 0.786
+  },
+  {
+    "category": "fence",
+    "label": 114,
+    "samples": 500,
+    "correct": 420,
+    "top1": 0.84
+  },
+  {
+    "category": "finger",
+    "label": 115,
+    "samples": 500,
+    "correct": 404,
+    "top1": 0.808
+  },
+  {
+    "category": "fire hydrant",
+    "label": 116,
+    "samples": 500,
+    "correct": 414,
+    "top1": 0.828
+  },
+  {
+    "category": "fireplace",
+    "label": 117,
+    "samples": 500,
+    "correct": 426,
+    "top1": 0.852
+  },
+  {
+    "category": "firetruck",
+    "label": 118,
+    "samples": 500,
+    "correct": 365,
+    "top1": 0.73
+  },
+  {
+    "category": "fish",
+    "label": 119,
+    "samples": 500,
+    "correct": 454,
+    "top1": 0.908
+  },
+  {
+    "category": "flamingo",
+    "label": 120,
+    "samples": 500,
+    "correct": 423,
+    "top1": 0.846
+  },
+  {
+    "category": "flashlight",
+    "label": 121,
+    "samples": 500,
+    "correct": 463,
+    "top1": 0.926
+  },
+  {
+    "category": "flip flops",
+    "label": 122,
+    "samples": 500,
+    "correct": 446,
+    "top1": 0.892
+  },
+  {
+    "category": "floor lamp",
+    "label": 123,
+    "samples": 500,
+    "correct": 420,
+    "top1": 0.84
+  },
+  {
+    "category": "flower",
+    "label": 124,
+    "samples": 500,
+    "correct": 475,
+    "top1": 0.95
+  },
+  {
+    "category": "flying saucer",
+    "label": 125,
+    "samples": 500,
+    "correct": 406,
+    "top1": 0.812
+  },
+  {
+    "category": "foot",
+    "label": 126,
+    "samples": 500,
+    "correct": 390,
+    "top1": 0.78
+  },
+  {
+    "category": "fork",
+    "label": 127,
+    "samples": 500,
+    "correct": 444,
+    "top1": 0.888
+  },
+  {
+    "category": "frog",
+    "label": 128,
+    "samples": 500,
+    "correct": 305,
+    "top1": 0.61
+  },
+  {
+    "category": "frying pan",
+    "label": 129,
+    "samples": 500,
+    "correct": 452,
+    "top1": 0.904
+  },
+  {
+    "category": "garden",
+    "label": 130,
+    "samples": 500,
+    "correct": 424,
+    "top1": 0.848
+  },
+  {
+    "category": "garden hose",
+    "label": 131,
+    "samples": 500,
+    "correct": 232,
+    "top1": 0.464
+  },
+  {
+    "category": "giraffe",
+    "label": 132,
+    "samples": 500,
+    "correct": 465,
+    "top1": 0.93
+  },
+  {
+    "category": "goatee",
+    "label": 133,
+    "samples": 500,
+    "correct": 396,
+    "top1": 0.792
+  },
+  {
+    "category": "golf club",
+    "label": 134,
+    "samples": 500,
+    "correct": 354,
+    "top1": 0.708
+  },
+  {
+    "category": "grapes",
+    "label": 135,
+    "samples": 500,
+    "correct": 430,
+    "top1": 0.86
+  },
+  {
+    "category": "grass",
+    "label": 136,
+    "samples": 500,
+    "correct": 442,
+    "top1": 0.884
+  },
+  {
+    "category": "guitar",
+    "label": 137,
+    "samples": 500,
+    "correct": 388,
+    "top1": 0.776
+  },
+  {
+    "category": "hamburger",
+    "label": 138,
+    "samples": 500,
+    "correct": 448,
+    "top1": 0.896
+  },
+  {
+    "category": "hammer",
+    "label": 139,
+    "samples": 500,
+    "correct": 406,
+    "top1": 0.812
+  },
+  {
+    "category": "hand",
+    "label": 140,
+    "samples": 500,
+    "correct": 450,
+    "top1": 0.9
+  },
+  {
+    "category": "harp",
+    "label": 141,
+    "samples": 500,
+    "correct": 452,
+    "top1": 0.904
+  },
+  {
+    "category": "hat",
+    "label": 142,
+    "samples": 500,
+    "correct": 418,
+    "top1": 0.836
+  },
+  {
+    "category": "headphones",
+    "label": 143,
+    "samples": 500,
+    "correct": 471,
+    "top1": 0.942
+  },
+  {
+    "category": "hedgehog",
+    "label": 144,
+    "samples": 500,
+    "correct": 444,
+    "top1": 0.888
+  },
+  {
+    "category": "helicopter",
+    "label": 145,
+    "samples": 500,
+    "correct": 467,
+    "top1": 0.934
+  },
+  {
+    "category": "helmet",
+    "label": 146,
+    "samples": 500,
+    "correct": 409,
+    "top1": 0.818
+  },
+  {
+    "category": "hexagon",
+    "label": 147,
+    "samples": 500,
+    "correct": 368,
+    "top1": 0.736
+  },
+  {
+    "category": "hockey puck",
+    "label": 148,
+    "samples": 500,
+    "correct": 390,
+    "top1": 0.78
+  },
+  {
+    "category": "hockey stick",
+    "label": 149,
+    "samples": 500,
+    "correct": 350,
+    "top1": 0.7
+  },
+  {
+    "category": "horse",
+    "label": 150,
+    "samples": 500,
+    "correct": 407,
+    "top1": 0.814
+  },
+  {
+    "category": "hospital",
+    "label": 151,
+    "samples": 500,
+    "correct": 454,
+    "top1": 0.908
+  },
+  {
+    "category": "hot air balloon",
+    "label": 152,
+    "samples": 500,
+    "correct": 459,
+    "top1": 0.918
+  },
+  {
+    "category": "hot dog",
+    "label": 153,
+    "samples": 500,
+    "correct": 436,
+    "top1": 0.872
+  },
+  {
+    "category": "hot tub",
+    "label": 154,
+    "samples": 500,
+    "correct": 322,
+    "top1": 0.644
+  },
+  {
+    "category": "hourglass",
+    "label": 155,
+    "samples": 500,
+    "correct": 467,
+    "top1": 0.934
+  },
+  {
+    "category": "house",
+    "label": 156,
+    "samples": 500,
+    "correct": 443,
+    "top1": 0.886
+  },
+  {
+    "category": "house plant",
+    "label": 157,
+    "samples": 500,
+    "correct": 456,
+    "top1": 0.912
+  },
+  {
+    "category": "hurricane",
+    "label": 158,
+    "samples": 500,
+    "correct": 273,
+    "top1": 0.546
+  },
+  {
+    "category": "ice cream",
+    "label": 159,
+    "samples": 500,
+    "correct": 478,
+    "top1": 0.956
+  },
+  {
+    "category": "jacket",
+    "label": 160,
+    "samples": 500,
+    "correct": 396,
+    "top1": 0.792
+  },
+  {
+    "category": "jail",
+    "label": 161,
+    "samples": 500,
+    "correct": 445,
+    "top1": 0.89
+  },
+  {
+    "category": "kangaroo",
+    "label": 162,
+    "samples": 500,
+    "correct": 433,
+    "top1": 0.866
+  },
+  {
+    "category": "key",
+    "label": 163,
+    "samples": 500,
+    "correct": 437,
+    "top1": 0.874
+  },
+  {
+    "category": "keyboard",
+    "label": 164,
+    "samples": 500,
+    "correct": 376,
+    "top1": 0.752
+  },
+  {
+    "category": "knee",
+    "label": 165,
+    "samples": 500,
+    "correct": 379,
+    "top1": 0.758
+  },
+  {
+    "category": "knife",
+    "label": 166,
+    "samples": 500,
+    "correct": 370,
+    "top1": 0.74
+  },
+  {
+    "category": "ladder",
+    "label": 167,
+    "samples": 500,
+    "correct": 489,
+    "top1": 0.978
+  },
+  {
+    "category": "lantern",
+    "label": 168,
+    "samples": 500,
+    "correct": 378,
+    "top1": 0.756
+  },
+  {
+    "category": "laptop",
+    "label": 169,
+    "samples": 500,
+    "correct": 419,
+    "top1": 0.838
+  },
+  {
+    "category": "leaf",
+    "label": 170,
+    "samples": 500,
+    "correct": 412,
+    "top1": 0.824
+  },
+  {
+    "category": "leg",
+    "label": 171,
+    "samples": 500,
+    "correct": 324,
+    "top1": 0.648
+  },
+  {
+    "category": "light bulb",
+    "label": 172,
+    "samples": 500,
+    "correct": 446,
+    "top1": 0.892
+  },
+  {
+    "category": "lighter",
+    "label": 173,
+    "samples": 500,
+    "correct": 428,
+    "top1": 0.856
+  },
+  {
+    "category": "lighthouse",
+    "label": 174,
+    "samples": 500,
+    "correct": 443,
+    "top1": 0.886
+  },
+  {
+    "category": "lightning",
+    "label": 175,
+    "samples": 500,
+    "correct": 428,
+    "top1": 0.856
+  },
+  {
+    "category": "line",
+    "label": 176,
+    "samples": 500,
+    "correct": 491,
+    "top1": 0.982
+  },
+  {
+    "category": "lion",
+    "label": 177,
+    "samples": 500,
+    "correct": 446,
+    "top1": 0.892
+  },
+  {
+    "category": "lipstick",
+    "label": 178,
+    "samples": 500,
+    "correct": 399,
+    "top1": 0.798
+  },
+  {
+    "category": "lobster",
+    "label": 179,
+    "samples": 500,
+    "correct": 319,
+    "top1": 0.638
+  },
+  {
+    "category": "lollipop",
+    "label": 180,
+    "samples": 500,
+    "correct": 465,
+    "top1": 0.93
+  },
+  {
+    "category": "mailbox",
+    "label": 181,
+    "samples": 500,
+    "correct": 420,
+    "top1": 0.84
+  },
+  {
+    "category": "map",
+    "label": 182,
+    "samples": 500,
+    "correct": 425,
+    "top1": 0.85
+  },
+  {
+    "category": "marker",
+    "label": 183,
+    "samples": 500,
+    "correct": 229,
+    "top1": 0.458
+  },
+  {
+    "category": "matches",
+    "label": 184,
+    "samples": 500,
+    "correct": 372,
+    "top1": 0.744
+  },
+  {
+    "category": "megaphone",
+    "label": 185,
+    "samples": 500,
+    "correct": 425,
+    "top1": 0.85
+  },
+  {
+    "category": "mermaid",
+    "label": 186,
+    "samples": 500,
+    "correct": 462,
+    "top1": 0.924
+  },
+  {
+    "category": "microphone",
+    "label": 187,
+    "samples": 500,
+    "correct": 422,
+    "top1": 0.844
+  },
+  {
+    "category": "microwave",
+    "label": 188,
+    "samples": 500,
+    "correct": 427,
+    "top1": 0.854
+  },
+  {
+    "category": "monkey",
+    "label": 189,
+    "samples": 500,
+    "correct": 369,
+    "top1": 0.738
+  },
+  {
+    "category": "moon",
+    "label": 190,
+    "samples": 500,
+    "correct": 353,
+    "top1": 0.706
+  },
+  {
+    "category": "mosquito",
+    "label": 191,
+    "samples": 500,
+    "correct": 363,
+    "top1": 0.726
+  },
+  {
+    "category": "motorbike",
+    "label": 192,
+    "samples": 500,
+    "correct": 338,
+    "top1": 0.676
+  },
+  {
+    "category": "mountain",
+    "label": 193,
+    "samples": 500,
+    "correct": 450,
+    "top1": 0.9
+  },
+  {
+    "category": "mouse",
+    "label": 194,
+    "samples": 500,
+    "correct": 331,
+    "top1": 0.662
+  },
+  {
+    "category": "moustache",
+    "label": 195,
+    "samples": 500,
+    "correct": 419,
+    "top1": 0.838
+  },
+  {
+    "category": "mouth",
+    "label": 196,
+    "samples": 500,
+    "correct": 448,
+    "top1": 0.896
+  },
+  {
+    "category": "mug",
+    "label": 197,
+    "samples": 500,
+    "correct": 324,
+    "top1": 0.648
+  },
+  {
+    "category": "mushroom",
+    "label": 198,
+    "samples": 500,
+    "correct": 450,
+    "top1": 0.9
+  },
+  {
+    "category": "nail",
+    "label": 199,
+    "samples": 500,
+    "correct": 364,
+    "top1": 0.728
+  },
+  {
+    "category": "necklace",
+    "label": 200,
+    "samples": 500,
+    "correct": 378,
+    "top1": 0.756
+  },
+  {
+    "category": "nose",
+    "label": 201,
+    "samples": 500,
+    "correct": 402,
+    "top1": 0.804
+  },
+  {
+    "category": "ocean",
+    "label": 202,
+    "samples": 500,
+    "correct": 378,
+    "top1": 0.756
+  },
+  {
+    "category": "octagon",
+    "label": 203,
+    "samples": 500,
+    "correct": 374,
+    "top1": 0.748
+  },
+  {
+    "category": "octopus",
+    "label": 204,
+    "samples": 500,
+    "correct": 480,
+    "top1": 0.96
+  },
+  {
+    "category": "onion",
+    "label": 205,
+    "samples": 500,
+    "correct": 415,
+    "top1": 0.83
+  },
+  {
+    "category": "oven",
+    "label": 206,
+    "samples": 500,
+    "correct": 274,
+    "top1": 0.548
+  },
+  {
+    "category": "owl",
+    "label": 207,
+    "samples": 500,
+    "correct": 433,
+    "top1": 0.866
+  },
+  {
+    "category": "paint can",
+    "label": 208,
+    "samples": 500,
+    "correct": 366,
+    "top1": 0.732
+  },
+  {
+    "category": "paintbrush",
+    "label": 209,
+    "samples": 500,
+    "correct": 398,
+    "top1": 0.796
+  },
+  {
+    "category": "palm tree",
+    "label": 210,
+    "samples": 500,
+    "correct": 446,
+    "top1": 0.892
+  },
+  {
+    "category": "panda",
+    "label": 211,
+    "samples": 500,
+    "correct": 371,
+    "top1": 0.742
+  },
+  {
+    "category": "pants",
+    "label": 212,
+    "samples": 500,
+    "correct": 438,
+    "top1": 0.876
+  },
+  {
+    "category": "paper clip",
+    "label": 213,
+    "samples": 500,
+    "correct": 470,
+    "top1": 0.94
+  },
+  {
+    "category": "parachute",
+    "label": 214,
+    "samples": 500,
+    "correct": 459,
+    "top1": 0.918
+  },
+  {
+    "category": "parrot",
+    "label": 215,
+    "samples": 500,
+    "correct": 355,
+    "top1": 0.71
+  },
+  {
+    "category": "passport",
+    "label": 216,
+    "samples": 500,
+    "correct": 385,
+    "top1": 0.77
+  },
+  {
+    "category": "peanut",
+    "label": 217,
+    "samples": 500,
+    "correct": 408,
+    "top1": 0.816
+  },
+  {
+    "category": "pear",
+    "label": 218,
+    "samples": 500,
+    "correct": 453,
+    "top1": 0.906
+  },
+  {
+    "category": "peas",
+    "label": 219,
+    "samples": 500,
+    "correct": 435,
+    "top1": 0.87
+  },
+  {
+    "category": "pencil",
+    "label": 220,
+    "samples": 500,
+    "correct": 383,
+    "top1": 0.766
+  },
+  {
+    "category": "penguin",
+    "label": 221,
+    "samples": 500,
+    "correct": 438,
+    "top1": 0.876
+  },
+  {
+    "category": "piano",
+    "label": 222,
+    "samples": 500,
+    "correct": 378,
+    "top1": 0.756
+  },
+  {
+    "category": "pickup truck",
+    "label": 223,
+    "samples": 500,
+    "correct": 324,
+    "top1": 0.648
+  },
+  {
+    "category": "picture frame",
+    "label": 224,
+    "samples": 500,
+    "correct": 449,
+    "top1": 0.898
+  },
+  {
+    "category": "pig",
+    "label": 225,
+    "samples": 500,
+    "correct": 452,
+    "top1": 0.904
+  },
+  {
+    "category": "pillow",
+    "label": 226,
+    "samples": 500,
+    "correct": 349,
+    "top1": 0.698
+  },
+  {
+    "category": "pineapple",
+    "label": 227,
+    "samples": 500,
+    "correct": 470,
+    "top1": 0.94
+  },
+  {
+    "category": "pizza",
+    "label": 228,
+    "samples": 500,
+    "correct": 424,
+    "top1": 0.848
+  },
+  {
+    "category": "pliers",
+    "label": 229,
+    "samples": 500,
+    "correct": 324,
+    "top1": 0.648
+  },
+  {
+    "category": "police car",
+    "label": 230,
+    "samples": 500,
+    "correct": 362,
+    "top1": 0.724
+  },
+  {
+    "category": "pond",
+    "label": 231,
+    "samples": 500,
+    "correct": 325,
+    "top1": 0.65
+  },
+  {
+    "category": "pool",
+    "label": 232,
+    "samples": 500,
+    "correct": 253,
+    "top1": 0.506
+  },
+  {
+    "category": "popsicle",
+    "label": 233,
+    "samples": 500,
+    "correct": 438,
+    "top1": 0.876
+  },
+  {
+    "category": "postcard",
+    "label": 234,
+    "samples": 500,
+    "correct": 352,
+    "top1": 0.704
+  },
+  {
+    "category": "potato",
+    "label": 235,
+    "samples": 500,
+    "correct": 327,
+    "top1": 0.654
+  },
+  {
+    "category": "power outlet",
+    "label": 236,
+    "samples": 500,
+    "correct": 422,
+    "top1": 0.844
+  },
+  {
+    "category": "purse",
+    "label": 237,
+    "samples": 500,
+    "correct": 370,
+    "top1": 0.74
+  },
+  {
+    "category": "rabbit",
+    "label": 238,
+    "samples": 500,
+    "correct": 436,
+    "top1": 0.872
+  },
+  {
+    "category": "raccoon",
+    "label": 239,
+    "samples": 500,
+    "correct": 293,
+    "top1": 0.586
+  },
+  {
+    "category": "radio",
+    "label": 240,
+    "samples": 500,
+    "correct": 363,
+    "top1": 0.726
+  },
+  {
+    "category": "rain",
+    "label": 241,
+    "samples": 500,
+    "correct": 470,
+    "top1": 0.94
+  },
+  {
+    "category": "rainbow",
+    "label": 242,
+    "samples": 500,
+    "correct": 478,
+    "top1": 0.956
+  },
+  {
+    "category": "rake",
+    "label": 243,
+    "samples": 500,
+    "correct": 396,
+    "top1": 0.792
+  },
+  {
+    "category": "remote control",
+    "label": 244,
+    "samples": 500,
+    "correct": 442,
+    "top1": 0.884
+  },
+  {
+    "category": "rhinoceros",
+    "label": 245,
+    "samples": 500,
+    "correct": 420,
+    "top1": 0.84
+  },
+  {
+    "category": "rifle",
+    "label": 246,
+    "samples": 500,
+    "correct": 402,
+    "top1": 0.804
+  },
+  {
+    "category": "river",
+    "label": 247,
+    "samples": 500,
+    "correct": 375,
+    "top1": 0.75
+  },
+  {
+    "category": "roller coaster",
+    "label": 248,
+    "samples": 500,
+    "correct": 420,
+    "top1": 0.84
+  },
+  {
+    "category": "rollerskates",
+    "label": 249,
+    "samples": 500,
+    "correct": 463,
+    "top1": 0.926
+  },
+  {
+    "category": "sailboat",
+    "label": 250,
+    "samples": 500,
+    "correct": 473,
+    "top1": 0.946
+  },
+  {
+    "category": "sandwich",
+    "label": 251,
+    "samples": 500,
+    "correct": 377,
+    "top1": 0.754
+  },
+  {
+    "category": "saw",
+    "label": 252,
+    "samples": 500,
+    "correct": 460,
+    "top1": 0.92
+  },
+  {
+    "category": "saxophone",
+    "label": 253,
+    "samples": 500,
+    "correct": 456,
+    "top1": 0.912
+  },
+  {
+    "category": "school bus",
+    "label": 254,
+    "samples": 500,
+    "correct": 272,
+    "top1": 0.544
+  },
+  {
+    "category": "scissors",
+    "label": 255,
+    "samples": 500,
+    "correct": 473,
+    "top1": 0.946
+  },
+  {
+    "category": "scorpion",
+    "label": 256,
+    "samples": 500,
+    "correct": 413,
+    "top1": 0.826
+  },
+  {
+    "category": "screwdriver",
+    "label": 257,
+    "samples": 500,
+    "correct": 398,
+    "top1": 0.796
+  },
+  {
+    "category": "sea turtle",
+    "label": 258,
+    "samples": 500,
+    "correct": 449,
+    "top1": 0.898
+  },
+  {
+    "category": "see saw",
+    "label": 259,
+    "samples": 500,
+    "correct": 448,
+    "top1": 0.896
+  },
+  {
+    "category": "shark",
+    "label": 260,
+    "samples": 500,
+    "correct": 398,
+    "top1": 0.796
+  },
+  {
+    "category": "sheep",
+    "label": 261,
+    "samples": 500,
+    "correct": 441,
+    "top1": 0.882
+  },
+  {
+    "category": "shoe",
+    "label": 262,
+    "samples": 500,
+    "correct": 419,
+    "top1": 0.838
+  },
+  {
+    "category": "shorts",
+    "label": 263,
+    "samples": 500,
+    "correct": 424,
+    "top1": 0.848
+  },
+  {
+    "category": "shovel",
+    "label": 264,
+    "samples": 500,
+    "correct": 406,
+    "top1": 0.812
+  },
+  {
+    "category": "sink",
+    "label": 265,
+    "samples": 500,
+    "correct": 435,
+    "top1": 0.87
+  },
+  {
+    "category": "skateboard",
+    "label": 266,
+    "samples": 500,
+    "correct": 476,
+    "top1": 0.952
+  },
+  {
+    "category": "skull",
+    "label": 267,
+    "samples": 500,
+    "correct": 470,
+    "top1": 0.94
+  },
+  {
+    "category": "skyscraper",
+    "label": 268,
+    "samples": 500,
+    "correct": 399,
+    "top1": 0.798
+  },
+  {
+    "category": "sleeping bag",
+    "label": 269,
+    "samples": 500,
+    "correct": 384,
+    "top1": 0.768
+  },
+  {
+    "category": "smiley face",
+    "label": 270,
+    "samples": 500,
+    "correct": 441,
+    "top1": 0.882
+  },
+  {
+    "category": "snail",
+    "label": 271,
+    "samples": 500,
+    "correct": 469,
+    "top1": 0.938
+  },
+  {
+    "category": "snake",
+    "label": 272,
+    "samples": 500,
+    "correct": 397,
+    "top1": 0.794
+  },
+  {
+    "category": "snorkel",
+    "label": 273,
+    "samples": 500,
+    "correct": 416,
+    "top1": 0.832
+  },
+  {
+    "category": "snowflake",
+    "label": 274,
+    "samples": 500,
+    "correct": 477,
+    "top1": 0.954
+  },
+  {
+    "category": "snowman",
+    "label": 275,
+    "samples": 500,
+    "correct": 487,
+    "top1": 0.974
+  },
+  {
+    "category": "soccer ball",
+    "label": 276,
+    "samples": 500,
+    "correct": 439,
+    "top1": 0.878
+  },
+  {
+    "category": "sock",
+    "label": 277,
+    "samples": 500,
+    "correct": 448,
+    "top1": 0.896
+  },
+  {
+    "category": "speedboat",
+    "label": 278,
+    "samples": 500,
+    "correct": 376,
+    "top1": 0.752
+  },
+  {
+    "category": "spider",
+    "label": 279,
+    "samples": 500,
+    "correct": 429,
+    "top1": 0.858
+  },
+  {
+    "category": "spoon",
+    "label": 280,
+    "samples": 500,
+    "correct": 416,
+    "top1": 0.832
+  },
+  {
+    "category": "spreadsheet",
+    "label": 281,
+    "samples": 500,
+    "correct": 404,
+    "top1": 0.808
+  },
+  {
+    "category": "square",
+    "label": 282,
+    "samples": 500,
+    "correct": 448,
+    "top1": 0.896
+  },
+  {
+    "category": "squiggle",
+    "label": 283,
+    "samples": 500,
+    "correct": 305,
+    "top1": 0.61
+  },
+  {
+    "category": "squirrel",
+    "label": 284,
+    "samples": 500,
+    "correct": 413,
+    "top1": 0.826
+  },
+  {
+    "category": "stairs",
+    "label": 285,
+    "samples": 500,
+    "correct": 477,
+    "top1": 0.954
+  },
+  {
+    "category": "star",
+    "label": 286,
+    "samples": 500,
+    "correct": 492,
+    "top1": 0.984
+  },
+  {
+    "category": "steak",
+    "label": 287,
+    "samples": 500,
+    "correct": 335,
+    "top1": 0.67
+  },
+  {
+    "category": "stereo",
+    "label": 288,
+    "samples": 500,
+    "correct": 383,
+    "top1": 0.766
+  },
+  {
+    "category": "stethoscope",
+    "label": 289,
+    "samples": 500,
+    "correct": 435,
+    "top1": 0.87
+  },
+  {
+    "category": "stitches",
+    "label": 290,
+    "samples": 500,
+    "correct": 426,
+    "top1": 0.852
+  },
+  {
+    "category": "stop sign",
+    "label": 291,
+    "samples": 500,
+    "correct": 479,
+    "top1": 0.958
+  },
+  {
+    "category": "stove",
+    "label": 292,
+    "samples": 500,
+    "correct": 415,
+    "top1": 0.83
+  },
+  {
+    "category": "strawberry",
+    "label": 293,
+    "samples": 500,
+    "correct": 455,
+    "top1": 0.91
+  },
+  {
+    "category": "streetlight",
+    "label": 294,
+    "samples": 500,
+    "correct": 433,
+    "top1": 0.866
+  },
+  {
+    "category": "string bean",
+    "label": 295,
+    "samples": 500,
+    "correct": 286,
+    "top1": 0.572
+  },
+  {
+    "category": "submarine",
+    "label": 296,
+    "samples": 500,
+    "correct": 434,
+    "top1": 0.868
+  },
+  {
+    "category": "suitcase",
+    "label": 297,
+    "samples": 500,
+    "correct": 382,
+    "top1": 0.764
+  },
+  {
+    "category": "sun",
+    "label": 298,
+    "samples": 500,
+    "correct": 473,
+    "top1": 0.946
+  },
+  {
+    "category": "swan",
+    "label": 299,
+    "samples": 500,
+    "correct": 378,
+    "top1": 0.756
+  },
+  {
+    "category": "sweater",
+    "label": 300,
+    "samples": 500,
+    "correct": 400,
+    "top1": 0.8
+  },
+  {
+    "category": "swing set",
+    "label": 301,
+    "samples": 500,
+    "correct": 474,
+    "top1": 0.948
+  },
+  {
+    "category": "sword",
+    "label": 302,
+    "samples": 500,
+    "correct": 443,
+    "top1": 0.886
+  },
+  {
+    "category": "syringe",
+    "label": 303,
+    "samples": 500,
+    "correct": 432,
+    "top1": 0.864
+  },
+  {
+    "category": "t-shirt",
+    "label": 304,
+    "samples": 500,
+    "correct": 454,
+    "top1": 0.908
+  },
+  {
+    "category": "table",
+    "label": 305,
+    "samples": 500,
+    "correct": 446,
+    "top1": 0.892
+  },
+  {
+    "category": "teapot",
+    "label": 306,
+    "samples": 500,
+    "correct": 441,
+    "top1": 0.882
+  },
+  {
+    "category": "teddy-bear",
+    "label": 307,
+    "samples": 500,
+    "correct": 421,
+    "top1": 0.842
+  },
+  {
+    "category": "telephone",
+    "label": 308,
+    "samples": 500,
+    "correct": 320,
+    "top1": 0.64
+  },
+  {
+    "category": "television",
+    "label": 309,
+    "samples": 500,
+    "correct": 453,
+    "top1": 0.906
+  },
+  {
+    "category": "tennis racquet",
+    "label": 310,
+    "samples": 500,
+    "correct": 451,
+    "top1": 0.902
+  },
+  {
+    "category": "tent",
+    "label": 311,
+    "samples": 500,
+    "correct": 443,
+    "top1": 0.886
+  },
+  {
+    "category": "tiger",
+    "label": 312,
+    "samples": 500,
+    "correct": 320,
+    "top1": 0.64
+  },
+  {
+    "category": "toaster",
+    "label": 313,
+    "samples": 500,
+    "correct": 416,
+    "top1": 0.832
+  },
+  {
+    "category": "toe",
+    "label": 314,
+    "samples": 500,
+    "correct": 379,
+    "top1": 0.758
+  },
+  {
+    "category": "toilet",
+    "label": 315,
+    "samples": 500,
+    "correct": 451,
+    "top1": 0.902
+  },
+  {
+    "category": "tooth",
+    "label": 316,
+    "samples": 500,
+    "correct": 432,
+    "top1": 0.864
+  },
+  {
+    "category": "toothbrush",
+    "label": 317,
+    "samples": 500,
+    "correct": 457,
+    "top1": 0.914
+  },
+  {
+    "category": "toothpaste",
+    "label": 318,
+    "samples": 500,
+    "correct": 322,
+    "top1": 0.644
+  },
+  {
+    "category": "tornado",
+    "label": 319,
+    "samples": 500,
+    "correct": 406,
+    "top1": 0.812
+  },
+  {
+    "category": "tractor",
+    "label": 320,
+    "samples": 500,
+    "correct": 370,
+    "top1": 0.74
+  },
+  {
+    "category": "traffic light",
+    "label": 321,
+    "samples": 500,
+    "correct": 476,
+    "top1": 0.952
+  },
+  {
+    "category": "train",
+    "label": 322,
+    "samples": 500,
+    "correct": 435,
+    "top1": 0.87
+  },
+  {
+    "category": "tree",
+    "label": 323,
+    "samples": 500,
+    "correct": 433,
+    "top1": 0.866
+  },
+  {
+    "category": "triangle",
+    "label": 324,
+    "samples": 500,
+    "correct": 481,
+    "top1": 0.962
+  },
+  {
+    "category": "trombone",
+    "label": 325,
+    "samples": 500,
+    "correct": 307,
+    "top1": 0.614
+  },
+  {
+    "category": "truck",
+    "label": 326,
+    "samples": 500,
+    "correct": 255,
+    "top1": 0.51
+  },
+  {
+    "category": "trumpet",
+    "label": 327,
+    "samples": 500,
+    "correct": 356,
+    "top1": 0.712
+  },
+  {
+    "category": "umbrella",
+    "label": 328,
+    "samples": 500,
+    "correct": 463,
+    "top1": 0.926
+  },
+  {
+    "category": "underwear",
+    "label": 329,
+    "samples": 500,
+    "correct": 397,
+    "top1": 0.794
+  },
+  {
+    "category": "van",
+    "label": 330,
+    "samples": 500,
+    "correct": 292,
+    "top1": 0.584
+  },
+  {
+    "category": "vase",
+    "label": 331,
+    "samples": 500,
+    "correct": 428,
+    "top1": 0.856
+  },
+  {
+    "category": "violin",
+    "label": 332,
+    "samples": 500,
+    "correct": 283,
+    "top1": 0.566
+  },
+  {
+    "category": "washing machine",
+    "label": 333,
+    "samples": 500,
+    "correct": 453,
+    "top1": 0.906
+  },
+  {
+    "category": "watermelon",
+    "label": 334,
+    "samples": 500,
+    "correct": 400,
+    "top1": 0.8
+  },
+  {
+    "category": "waterslide",
+    "label": 335,
+    "samples": 500,
+    "correct": 386,
+    "top1": 0.772
+  },
+  {
+    "category": "whale",
+    "label": 336,
+    "samples": 500,
+    "correct": 419,
+    "top1": 0.838
+  },
+  {
+    "category": "wheel",
+    "label": 337,
+    "samples": 500,
+    "correct": 458,
+    "top1": 0.916
+  },
+  {
+    "category": "windmill",
+    "label": 338,
+    "samples": 500,
+    "correct": 453,
+    "top1": 0.906
+  },
+  {
+    "category": "wine bottle",
+    "label": 339,
+    "samples": 500,
+    "correct": 453,
+    "top1": 0.906
+  },
+  {
+    "category": "wine glass",
+    "label": 340,
+    "samples": 500,
+    "correct": 474,
+    "top1": 0.948
+  },
+  {
+    "category": "wristwatch",
+    "label": 341,
+    "samples": 500,
+    "correct": 458,
+    "top1": 0.916
+  },
+  {
+    "category": "yoga",
+    "label": 342,
+    "samples": 500,
+    "correct": 401,
+    "top1": 0.802
+  },
+  {
+    "category": "zebra",
+    "label": 343,
+    "samples": 500,
+    "correct": 400,
+    "top1": 0.8
+  },
+  {
+    "category": "zigzag",
+    "label": 344,
+    "samples": 500,
+    "correct": 432,
+    "top1": 0.864
+  }
+]

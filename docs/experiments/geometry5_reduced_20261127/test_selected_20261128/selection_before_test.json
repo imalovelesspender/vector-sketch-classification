@@ -1,0 +1,18 @@
+{
+  "model": "transformer_geometry5_depth6",
+  "rule": "maximum validation top1 among four retained 15-epoch configurations",
+  "validation": {
+    "loss": 0.6959512042874876,
+    "top1": 0.8134202898550724,
+    "top5": 0.9585971014492753,
+    "samples": 172500,
+    "seconds": 31.747973099991214
+  },
+  "best_epoch": 15,
+  "parameters": 1037913,
+  "checkpoint": "C:\\Users\\zenin\\Documents\\Codex\\2026-09-27\\https-docs-google-com-document-d\\outputs\\geometry5_transformer_reduced_20261127\\transformer_geometry5_depth6\\best.pt",
+  "checkpoint_sha256": "118ecd130897759cc9bca9ab0f27f58ad6e5a3b690492b246756f184105c4856",
+  "validation_summary_sha256": "c08b843ba46c7095762f58673c951ef0c4d2c2e50e950c2bf3de508febe7765a",
+  "test_used_for_selection": false,
+  "created_utc": "2026-11-28T19:21:05.256609+00:00"
+}

@@ -1,20 +1,24 @@
-# Geometry5 full-data follow-up — November 27, 2026
+# Geometry5 completed reduced study and selected test — November 28, 2026
 
-**Latest user-approved scope: simpler queue.** Retain the two completed
-15-epoch Transformer input controls, finish the in-flight depth6 configuration,
-then train heads8 for15 epochs. Defer width256 and both deep LSTM configurations.
-Use `python -m experiments.geometry_followup_reduced` for this queue; the original
-seven-run worker below is superseded. The original in-flight run is allowed to
-finish depth6 without restarting. A separate reduced result directory preserves
-the original protocol and records inherited checkpoint hashes.
+**Completed 4/4 retained configurations**, each on full rebuilt data for15 epochs:
+Point3 control 77.50%, Geometry5 base79.77%, depth6 81.34%, heads8 79.96%
+validation top-1. Width256 and both deep LSTM follow-ups were deferred by the user.
+Every retained best checkpoint passed reload verification.
 
-The short-budget screening is complete; **the Geometry5 assignment is not**.
-The follow-up implementation is in `experiments/geometry_followup/README.md`:
-five controlled Transformer configurations on the full rebuilt cache, 15 epochs
-each; two deeper Geometry5 LSTMs, 20 epochs each, with audited existing full-data
-1-layer controls. These new runs are pending completion, not reported results.
-Final model selection remains joint work with Mae. See the local worker state
-and per-epoch histories for live status; this document is not a live job monitor.
+**Held-out test:** the validation-selected depth6 checkpoint was frozen before
+test access and evaluated on172,500 official test sketches (500/category):
+**81.37% top-1, 95.95% top-5**. No other model was ranked using test. No test-fitted
+normalization, optimizer updates or configuration changes were made. Saved
+predictions and confusion counts independently reproduce the aggregate scores.
+
+- [Completed reduced study](experiments/geometry5_reduced_20261127/RESULTS.md)
+- [Selected test result and audit](experiments/geometry5_reduced_20261127/test_selected_20261128/README.md)
+
+Use `experiments/geometry_followup_reduced.py` for the retained queue and
+`experiments/geometry_test_evaluation.py` for the selected test. The original
+seven-run worker is superseded. The original protocol, derived reduced protocol
+and inherited checkpoint hashes are preserved. Final demo/model integration
+remains joint work with Mae; this study does not evaluate retrieval quality.
 
 ## Completed short-budget screening
 
