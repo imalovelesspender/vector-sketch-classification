@@ -1,0 +1,40 @@
+Project: /kaggle/working/vsc
+Device: Tesla T4
+PyTorch: 2.11.0+cu130 | bfloat16: True
+SketchClassifier(
+  (encoder): StrokeTransformer(
+    (input): Linear(in_features=3, out_features=128, bias=True)
+    (blocks): ModuleList(
+      (0-3): 4 x AttentionBlock(
+        (norm1): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+        (norm2): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+        (qkv): Linear(in_features=128, out_features=384, bias=True)
+        (out): Linear(in_features=128, out_features=128, bias=True)
+        (ff): Sequential(
+          (0): Linear(in_features=128, out_features=384, bias=True)
+          (1): GELU(approximate='none')
+          (2): Dropout(p=0.1, inplace=False)
+          (3): Linear(in_features=384, out_features=128, bias=True)
+        )
+        (drop): Dropout(p=0.1, inplace=False)
+      )
+    )
+    (norm): LayerNorm((128,), eps=1e-05, elementwise_affine=True)
+  )
+  (head): Linear(in_features=128, out_features=345, bias=True)
+)
+Trainable parameters: 706905
+PASS: model checks; synthetic loss 1.1665 -> 0.0003
+{"name": "L4_H8_D128", "layers": 4, "heads": 8, "d_model": 128, "trainable_parameters": 706905, "precision": "bfloat16 autocast", "gpu": "Tesla T4"}
+RESUMING from /kaggle/working/vsc/runs/L4_H8_D128/last.pt
+Outputs: /kaggle/working/vsc/runs/L4_H8_D128
+Epoch 02 | train 50.87% | valid 60.31% | train 2131.1s | best 60.31%
+Epoch 03 | train 60.32% | valid 66.18% | train 1916.0s | best 66.18%
+Epoch 04 | train 65.37% | valid 70.17% | train 1920.0s | best 70.17%
+Epoch 05 | train 68.55% | valid 72.11% | train 1922.0s | best 72.11%
+Epoch 06 | train 70.76% | valid 73.71% | train 1920.3s | best 73.71%
+Epoch 07 | train 72.41% | valid 74.93% | train 1919.2s | best 74.93%
+Epoch 08 | train 73.55% | valid 75.58% | train 1926.3s | best 75.58%
+Epoch 09 | train 74.36% | valid 76.08% | train 1918.7s | best 76.08%
+Epoch 10 | train 74.77% | valid 76.15% | train 1919.6s | best 76.15%
+DONE L4_H8_D128 0.761495652173913

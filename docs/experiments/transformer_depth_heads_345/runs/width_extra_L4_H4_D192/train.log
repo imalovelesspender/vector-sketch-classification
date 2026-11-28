@@ -1,0 +1,40 @@
+Project: /kaggle/working/vsc
+Device: Tesla T4
+PyTorch: 2.11.0+cu130 | bfloat16: True
+SketchClassifier(
+  (encoder): StrokeTransformer(
+    (input): Linear(in_features=3, out_features=192, bias=True)
+    (blocks): ModuleList(
+      (0-3): 4 x AttentionBlock(
+        (norm1): LayerNorm((192,), eps=1e-05, elementwise_affine=True)
+        (norm2): LayerNorm((192,), eps=1e-05, elementwise_affine=True)
+        (qkv): Linear(in_features=192, out_features=576, bias=True)
+        (out): Linear(in_features=192, out_features=192, bias=True)
+        (ff): Sequential(
+          (0): Linear(in_features=192, out_features=576, bias=True)
+          (1): GELU(approximate='none')
+          (2): Dropout(p=0.1, inplace=False)
+          (3): Linear(in_features=576, out_features=192, bias=True)
+        )
+        (drop): Dropout(p=0.1, inplace=False)
+      )
+    )
+    (norm): LayerNorm((192,), eps=1e-05, elementwise_affine=True)
+  )
+  (head): Linear(in_features=192, out_features=345, bias=True)
+)
+Trainable parameters: 1551705
+PASS: model checks; synthetic loss 1.4617 -> 0.0001
+{"name": "width_extra_L4_H4_D192", "layers": 4, "heads": 4, "d_model": 192, "trainable_parameters": 1551705, "precision": "bfloat16 autocast", "gpu": "Tesla T4"}
+Outputs: /kaggle/working/vsc/runs/width_extra_L4_H4_D192
+Epoch 01 | train 30.73% | valid 53.77% | train 2245.4s | best 53.77%
+Epoch 02 | train 58.00% | valid 65.48% | train 2037.5s | best 65.48%
+Epoch 03 | train 65.73% | valid 70.14% | train 2034.6s | best 70.14%
+Epoch 04 | train 69.68% | valid 73.27% | train 2037.5s | best 73.27%
+Epoch 05 | train 72.25% | valid 74.88% | train 2038.1s | best 74.88%
+Epoch 06 | train 74.23% | valid 76.11% | train 2036.3s | best 76.11%
+Epoch 07 | train 75.84% | valid 77.35% | train 2036.4s | best 77.35%
+Epoch 08 | train 77.10% | valid 78.10% | train 2036.8s | best 78.10%
+Epoch 09 | train 77.98% | valid 78.46% | train 2023.9s | best 78.46%
+Epoch 10 | train 78.45% | valid 78.56% | train 2025.5s | best 78.56%
+DONE width_extra_L4_H4_D192 0.7855652173913044

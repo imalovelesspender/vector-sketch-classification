@@ -1,0 +1,14 @@
+{
+  "id": "yilincu2/vsc-stroke3-transformer-ablation",
+  "title": "vsc stroke3 transformer ablation",
+  "code_file": "transformer_ablation_kaggle.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}
