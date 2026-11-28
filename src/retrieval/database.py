@@ -197,6 +197,14 @@ class RetrievalService:
         a, b = self.split.offsets[j], self.split.offsets[j + 1]
         return stroke3_to_polylines(np.asarray(self.split.points[a:b]))
 
+    def sketch_stroke3(self, index: int):
+        """Model-space stroke-3 rows of a database sketch (what Anson's frontend renders)."""
+        if self.split is None:
+            return None
+        j = int(self.db.cache_indices[index])
+        a, b = self.split.offsets[j], self.split.offsets[j + 1]
+        return np.asarray(self.split.points[a:b]).round(5).tolist()
+
     def _exclude(self, exclude_ids):
         return {self.db.id_to_index[s] for s in (exclude_ids or []) if s in self.db.id_to_index}
 

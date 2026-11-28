@@ -30,50 +30,129 @@ Measured results are in [Evaluation](#evaluation) below.
 
 ---
 
-## Running it
+## Quick start for Anson (frontend on `origin/retrieval-frontend`)
+
+Your `frontend/app.py` already speaks a backend protocol; the server implements it as
+**`POST /classify`**. Two steps:
+
+1. Get the backend files (see [Sharing the checkpoint and database](#sharing-the-checkpoint-and-database))
+   and start the server (see [Running the server](#running-the-server)).
+2. In `configs/frontend.json` set
+   ```json
+   "backend": {"type": "http", "url": "http://127.0.0.1:8000/classify", "timeout": 10.0}
+   ```
+   (the default `.../predict` points at a different endpoint with another request schema).
+
+Nothing else changes: your `preprocess()` (box 255, RDP 2, scale 0.12035...) output is sent as
+`points`, and the reply has `predictions` and `neighbors` exactly as `frontend/backend.py`
+documents, with neighbour `points` in normalised stroke-3 so `stroke3_to_lines()` draws them.
+This path was tested end to end with your actual `preprocess.py` on 1,035 validation sketches
+(results in [Verification against the real model](#verification-against-the-real-model-and-data)).
+
+---
+
+## Sharing the checkpoint and database
+
+None of these files are in git (they are large, and `results/` is gitignored). Mae's Kaggle
+notebook output is private, so teammates can't download it directly. Pick one:
+
+**Option A (recommended): copy Mae's ready bundle, ~2.0 GB.** Mae runs once:
 
 ```bash
-pip install -r requirements-backend.txt      # fastapi, uvicorn (+ numpy, torch already used)
+python scripts/package_backend_bundle.py pack --config configs/retrieval_backend.json \
+  --out results/retrieval/bundle_L6_H4_D128
 ```
 
-The three inputs are gitignored and live under `results/retrieval/` (see `configs/retrieval_backend.json`):
+which writes
 
-| what | path | how to get it |
+| bundle path | size | what |
 |---|---|---|
-| checkpoint | `results/retrieval/checkpoints/L6_H4_D128/best.pt` | Kaggle output of `yilincu2/vsc-stroke3-transformer-ablation`, folder `vsc/runs/L6_H4_D128` |
-| cache (train+valid) | `results/retrieval/cache/experiment_345_seed42` | same Kaggle output, folder `vsc/data/experiment_345_seed42` (~1.2 GB) |
-| database | `results/retrieval/db_L6_H4_D128` | built locally, step 1 below (~880 MB) |
+| `checkpoint/best.pt` | 12.7 MB | 6L/4H/d128 checkpoint, SHA-256 `519c8be8a772...` |
+| `cache/experiment_345_seed42/train/` | 1.11 GB | the 1.725M train sketches (neighbour strokes) |
+| `database/` | 0.92 GB | 1.725M x 128 L2-normalised embeddings + labels + ids + meta |
+| `MANIFEST.json` | | SHA-256 and size of every file |
+
+Mae shares the folder by the team's usual private channel (CMU Box / Google Drive, or a
+**private** Kaggle Dataset with teammates added as collaborators). It contains only train
+sketches and model weights; no test data. Anson puts it at
+`results/retrieval/bundle_L6_H4_D128/` in his clone and checks it:
 
 ```bash
-# 1. build the database (CPU, ~10 min on an M1 Pro)
+python scripts/package_backend_bundle.py verify --bundle results/retrieval/bundle_L6_H4_D128
+```
+
+**Option B: smaller download, build the database yourself (~1.1 GB + 10 min CPU).** Mae packs
+with `--no-database` (checkpoint + train cache only); Anson then builds the embeddings:
+
+```bash
+python scripts/build_embedding_db.py \
+  --checkpoint results/retrieval/bundle_L6_H4_D128/checkpoint/best.pt \
+  --cache-root results/retrieval/bundle_L6_H4_D128/cache/experiment_345_seed42 \
+  --out results/retrieval/bundle_L6_H4_D128/database --device cpu
+```
+
+The build is deterministic: rebuilding on Mae's machine gave bit-identical embeddings (see
+[Verification](#verification-against-the-real-model-and-data)).
+
+**Option C: no download.** Mae runs the server and Anson's frontend calls it over the network
+(`--host 0.0.0.0`, then `http://<mae-ip>:8000/classify`; same Wi-Fi or SSH tunnel
+`ssh -L 8000:127.0.0.1:8000 <mae-host>`). Keep it off the public internet: there is no auth.
+
+---
+
+## Running the server
+
+```bash
+pip install -r requirements-backend.txt      # fastapi, uvicorn, httpx (+ numpy, torch)
+
+# with a bundle (Option A/B):
+RETRIEVAL_CONFIG=configs/retrieval_backend.bundle.json \
+  uvicorn src.api.app:create_app --factory --host 127.0.0.1 --port 8000
+
+# on Mae's machine (files under results/retrieval/, see configs/retrieval_backend.json):
+RETRIEVAL_CONFIG=configs/retrieval_backend.json \
+  uvicorn src.api.app:create_app --factory --host 127.0.0.1 --port 8000
+```
+
+Startup takes a few seconds (it loads ~880 MB of embeddings into memory). Check it with
+`curl http://127.0.0.1:8000/health` (expect `"database_size": 1725000`); interactive docs
+(Swagger) are at `http://127.0.0.1:8000/docs`.
+
+Full check against the real model and data (needs the validation cache as well, i.e. Mae's
+machine or the Kaggle output):
+
+```bash
+python scripts/verify_real_backend.py --url http://127.0.0.1:8000 \
+  --cache-root results/retrieval/cache/experiment_345_seed42 \
+  --checkpoint results/retrieval/checkpoints/L6_H4_D128/best.pt \
+  --frontend-preprocess <path to Anson's frontend/preprocess.py>
+```
+
+Unit + API tests (synthetic data and a tiny random-init model, no checkpoint needed):
+
+```bash
+python -m unittest tests.test_retrieval_backend -v
+```
+
+### Rebuilding from scratch (Mae, or for a new model)
+
+```bash
+# 1. database from the train split (CPU, ~10 min on an M1 Pro)
 python scripts/build_embedding_db.py \
   --checkpoint results/retrieval/checkpoints/L6_H4_D128/best.pt \
   --cache-root results/retrieval/cache/experiment_345_seed42 \
   --out results/retrieval/db_L6_H4_D128 --device cpu
 
-# 2. evaluate (~20 min) and write prediction_settings.json (kNN k / temperature / fusion alpha)
-#    then copy it to docs/experiments/<run>/ and point the config at it
+# 2. evaluation on validation (~20 min); writes prediction_settings.json
+#    (kNN k / temperature / fusion alpha) -> copy to docs/experiments/<run>/ and point the config at it
 python scripts/evaluate_retrieval.py \
   --checkpoint results/retrieval/checkpoints/L6_H4_D128/best.pt \
   --database results/retrieval/db_L6_H4_D128 \
   --cache-root results/retrieval/cache/experiment_345_seed42 \
   --out results/retrieval/eval_L6_H4_D128
-
-# 3. serve
-RETRIEVAL_CONFIG=configs/retrieval_backend.json \
-  uvicorn src.api.app:create_app --factory --host 127.0.0.1 --port 8000
 ```
-
-Interactive docs (Swagger) are then at `http://127.0.0.1:8000/docs`. Startup takes a few
-seconds (it loads the ~880 MB of embeddings into memory).
 
 For a smaller/faster demo database use `--per-class 1000` in step 1 (345,000 sketches).
-
-Tests (synthetic data + tiny random-init model, no checkpoint needed):
-
-```bash
-python -m unittest tests.test_retrieval_backend -v
-```
 
 ### Swapping in the final model (model-agnostic)
 
@@ -104,7 +183,7 @@ sketch id, `503` if the model is not loaded.
 
 ### Sending a drawing
 
-Every POST endpoint takes the same drawing fields:
+`/query`, `/predict` and `/retrieve` take the same drawing fields (`/classify` has its own schema, above):
 
 | field | type | default | meaning |
 |---|---|---|---|
@@ -123,7 +202,37 @@ Every POST endpoint takes the same drawing fields:
 
 Timing (`t`) is not used, so it can be omitted.
 
-### `POST /query`  (the one the frontend should call)
+### `POST /classify`  (Anson's `frontend/app.py` protocol)
+
+Request (what `frontend/backend.py: build_request()` sends):
+
+```json
+{"format": "stroke3", "points": [[dx, dy, pen_up], ...], "length": 37, "top_k": 5}
+```
+
+`points` must already be normalised (his `preprocess()` does this); `length` is optional but,
+when given, must equal `len(points)`; `top_k` (1-50) is used for both labels and neighbours;
+optional `include_neighbors` (default `true`).
+
+Response:
+
+```json
+{
+  "predictions": [{"label": "cat", "score": 0.83}, ...],
+  "neighbors": [{"id": "cat/full/train/12", "label": "cat", "score": 0.91,
+                 "points": [[dx, dy, pen_up], ...]}, ...],
+  "method": "fused",
+  "classifier": [{"label": "cat", "class_index": 67, "score": 0.8}, ...],
+  "knn": [{"label": "cat", "class_index": 67, "score": 0.9}, ...],
+  "latency_ms": 30.1
+}
+```
+
+`predictions` is the served (fused) ranking; `neighbors[i].score` is cosine similarity;
+`neighbors[i].points` is the training sketch in the same normalised stroke-3 format as the
+request. `classifier`/`knn` are extra and can be ignored.
+
+### `POST /query`  (for a web/canvas frontend that sends raw pixel strokes)
 
 Prediction and similar sketches from a single encoder pass.
 
@@ -281,3 +390,47 @@ In-process breakdown (500 queries, separate `predict` + `retrieve` calls, so two
 preprocess 0.7 ms, encoder 4.7 ms, one exact search over 1.725M embeddings ~14 ms with the
 database on the Apple GPU (MPS) or ~25 ms on CPU. `/query` does one search for both outputs.
 For lower latency: a `--per-class 1000` database (5x smaller), or an approximate index (FAISS) later.
+
+---
+
+## Verification against the real model and data
+
+Run 2026-11-28 on Mae's M1 Pro with `scripts/verify_real_backend.py`, everything over HTTP
+against a live uvicorn server serving the real 6L/4H/d128 checkpoint and the full 1,725,000-sketch
+train database. Output: [`real_backend_verification.json`](experiments/retrieval_L6_H4_D128/real_backend_verification.json).
+All checks passed.
+
+* **Served model**: checkpoint SHA-256 `519c8be8...` (6 layers, 4 heads, d_model 128, FFN 384),
+  database built from that same checkpoint, 1,725,000 train sketches.
+* **Database build is reproducible**: rebuilding the database from scratch gave byte-identical
+  `embeddings.npy`, `labels.npy` and ids.
+* **Sketch-to-sketch, exactness** (100 random train sketches sent back as stroke-3): every one
+  retrieved itself at rank 1 with cosine 1.0, and `exclude_ids` removed it in 100/100 cases.
+* **Sketch-to-sketch and sketch-to-label on unseen sketches** (1,035 validation sketches, 3 per
+  class, drawn as 600-px canvas polylines and sent to `/query`):
+
+  | | value |
+  |---|---|
+  | Precision@5 of returned neighbours | 69.76% |
+  | top-1, served (fused) label | 77.00% |
+  | top-1, classifier head | 77.00% |
+  | top-1, kNN vote | 74.59% |
+
+  This 1,035-sketch sample is small (about +-1.3 points standard error); the 86,250-query
+  numbers in [Evaluation](#evaluation) are the ones to quote.
+* **Anson's frontend path** (his `frontend/preprocess.py` from `origin/retrieval-frontend`,
+  box 255 + RDP 2 + rounding, posted to `/classify` with his request schema), same 1,035
+  sketches: top-1 77.00%, Precision@5 68.62%, same label as the `/query` pixel path for 94.0%
+  of sketches; median 37 points per sketch (his) vs 41 (server-side) vs 47 (cached originals).
+* **Latency** (client-measured HTTP round trip, sequential, CPU):
+
+  | endpoint | p50 | p95 |
+  |---|---|---|
+  | `/query` (k=5, strokes included) | 34.5 ms | 38.0 ms |
+  | `/classify` (top_k=5, neighbour points included) | 33.0 ms | 36.6 ms |
+  | `/predict` | 32.4 ms | 35.9 ms |
+
+* **Bundle**: the packed 2.05 GB bundle verified against its manifest, and a server started
+  from `configs/retrieval_backend.bundle.json` passed the same checks with the same numbers.
+
+The test split was not read by any of this.

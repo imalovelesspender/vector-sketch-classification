@@ -68,6 +68,15 @@ class QueryIn(SketchIn):
     include_strokes: bool = True
 
 
+class FrontendIn(BaseModel):
+    """Request contract of Anson's frontend (origin/retrieval-frontend, frontend/backend.py)."""
+    format: Literal["stroke3"] = "stroke3"
+    points: list = Field(..., description="normalized stroke-3 rows [[dx, dy, pen_up], ...]")
+    length: Optional[int] = None
+    top_k: int = Field(5, ge=1, le=50)
+    include_neighbors: bool = True
+
+
 SERVICE: Optional[RetrievalService] = None
 
 
@@ -161,6 +170,23 @@ def create_app(config: dict | None = None, service: RetrievalService | None = No
             emb, _, info = s.encode(body.model_dump())
             pred, results = s.query(emb, body.k, body.top_n, body.exclude_ids, body.include_strokes)
             return {"prediction": pred, "results": results, "input": info}
+        return timed(run)
+
+    @app.post("/classify")
+    def classify(body: FrontendIn):
+        """Drop-in endpoint for frontend/app.py: point its backend url here."""
+        s = svc()
+        if body.length is not None and body.length != len(body.points):
+            raise HTTPException(422, f"length {body.length} != number of points {len(body.points)}")
+        def run():
+            emb, _, info = s.encode({"format": "stroke3", "strokes": body.points, "normalized": True})
+            pred, results = s.query(emb, body.top_k, body.top_k, include_strokes=False)
+            out = {"predictions": [{"label": p["label"], "score": p["score"]} for p in pred[pred["method"]]],
+                   "method": pred["method"], "classifier": pred["classifier"], "knn": pred["knn"]}
+            if body.include_neighbors:
+                out["neighbors"] = [{"id": r["id"], "label": r["label"], "score": r["similarity"],
+                                     "points": s.sketch_stroke3(r["db_index"])} for r in results]
+            return out
         return timed(run)
 
     return app
