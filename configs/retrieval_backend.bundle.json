@@ -1,0 +1,9 @@
+{
+  "_comment": "For a teammate who received the backend bundle (scripts/package_backend_bundle.py). Unpack it to results/retrieval/bundle_L6_H4_D128/ in the repo root. If the bundle has no database/ folder, build it first with scripts/build_embedding_db.py --out results/retrieval/bundle_L6_H4_D128/database.",
+  "checkpoint": "results/retrieval/bundle_L6_H4_D128/checkpoint/best.pt",
+  "database": "results/retrieval/bundle_L6_H4_D128/database",
+  "cache_root": "results/retrieval/bundle_L6_H4_D128/cache/experiment_345_seed42",
+  "prediction_settings": "docs/experiments/retrieval_L6_H4_D128/prediction_settings.json",
+  "device": "cpu",
+  "cors_origins": ["*"]
+}
