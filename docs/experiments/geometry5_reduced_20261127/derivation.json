@@ -1,0 +1,39 @@
+{
+  "reason": "User approved simpler queue on November 27",
+  "parent_protocol": "C:\\Users\\zenin\\Documents\\Codex\\2026-09-27\\https-docs-google-com-document-d\\outputs\\geometry5_transformer_followup_20261127\\protocol.json",
+  "parent_protocol_sha256": "5ab41646863f8c6bfffe860ef1386972c9a3c5d0fad2a873d443fbde1c6c0dbe",
+  "retained": [
+    "transformer_point3_zero_xy_control",
+    "transformer_geometry5_base",
+    "transformer_geometry5_depth6",
+    "transformer_geometry5_heads8"
+  ],
+  "deferred": [
+    "transformer_geometry5_width256",
+    "lstm_geometry5_depth2",
+    "lstm_geometry5_depth3"
+  ],
+  "inherited_files_sha256": {
+    "transformer_point3_zero_xy_control": {
+      "metrics.json": "2de1d2d2005a68687829a6d110b0a890a3e1a545c6958a3428f5ade97b8ffed7",
+      "history.json": "e01b6ce4b7d41b0289dd05f20a493a2d85c65455e0e2b3c49e7d38ce86f42e34",
+      "best.pt": "ee8fd1c6166da139c25a2655f41e701bdb8be541cf36ba88e04dbe5ac3ce54dc",
+      "last.pt": "ae41a497fcefceb9f93bf9c2891d2ac1c5560a07fab5a32cfcfad1a3bff0cfd3"
+    },
+    "transformer_geometry5_base": {
+      "metrics.json": "e6849df396ee36050ba9cf14a585a513046090e2fcc7bfae046a7b4f8c00f1b1",
+      "history.json": "37d920e168c6547d78f288041555d88da91dab5233e61e175c77d84544098c97",
+      "best.pt": "933f37c138cd0b0f6e831a05d1751aed43cf3fc5ef3e6b2087d3b83235af42af",
+      "last.pt": "622713095945763d78ae0740263c19e93c2bbaf01589d48603bcd490e2dac4dd"
+    },
+    "transformer_geometry5_depth6": {
+      "metrics.json": "70b1588a44bdf5cf15791510435d6db9b568fbee1e4a0206e0f7914f77358a0b",
+      "history.json": "ec86c3e05610a4de66cf29bf653db94ffa07822210e08b424674e0cb1410d2a0",
+      "best.pt": "118ecd130897759cc9bca9ab0f27f58ad6e5a3b690492b246756f184105c4856",
+      "last.pt": "b4c527ed0b6cec4ce40d44811331b9e764f3e5e3d44fa43e6c141d29a62967a1"
+    }
+  },
+  "epoch_budget_unchanged": 15,
+  "model_and_optimizer_unchanged": true,
+  "original_checkpoint_protocol_hashes_preserved": true
+}

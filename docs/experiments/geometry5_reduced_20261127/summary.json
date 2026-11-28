@@ -1,0 +1,66 @@
+[
+  {
+    "name": "transformer_point3_zero_xy_control",
+    "parameters": 707161,
+    "best_epoch": 15,
+    "valid": {
+      "loss": 0.8421979263637377,
+      "top1": 0.774968115942029,
+      "top5": 0.9461507246376811,
+      "samples": 172500,
+      "seconds": 21.243716400000267
+    },
+    "train_valid_seconds": 9788.011511299963,
+    "checkpoint_reload_verified": true,
+    "epochs": 15,
+    "test_used": false
+  },
+  {
+    "name": "transformer_geometry5_base",
+    "parameters": 707161,
+    "best_epoch": 15,
+    "valid": {
+      "loss": 0.7583192715617194,
+      "top1": 0.7976753623188406,
+      "top5": 0.9533507246376811,
+      "samples": 172500,
+      "seconds": 20.281439300000784
+    },
+    "train_valid_seconds": 9686.11963780006,
+    "checkpoint_reload_verified": true,
+    "epochs": 15,
+    "test_used": false
+  },
+  {
+    "name": "transformer_geometry5_depth6",
+    "parameters": 1037913,
+    "best_epoch": 15,
+    "valid": {
+      "loss": 0.6959512042874876,
+      "top1": 0.8134202898550724,
+      "top5": 0.9585971014492753,
+      "samples": 172500,
+      "seconds": 31.747973099991214
+    },
+    "train_valid_seconds": 19162.559775700007,
+    "checkpoint_reload_verified": true,
+    "epochs": 15,
+    "test_used": false
+  },
+  {
+    "name": "transformer_geometry5_heads8",
+    "parameters": 707161,
+    "best_epoch": 15,
+    "valid": {
+      "loss": 0.7490349973443625,
+      "top1": 0.7996057971014493,
+      "top5": 0.9535304347826087,
+      "samples": 172500,
+      "seconds": 19.861238199984655
+    },
+    "train_valid_seconds": 9393.528607499917,
+    "checkpoint_reload_verified": true,
+    "epochs": 15,
+    "test_used": false
+  }
+]
