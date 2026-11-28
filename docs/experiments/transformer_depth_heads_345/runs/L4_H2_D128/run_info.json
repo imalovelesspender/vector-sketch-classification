@@ -1,0 +1,90 @@
+{
+ "name": "L4_H2_D128",
+ "layers": 4,
+ "heads": 2,
+ "d_model": 128,
+ "ff_dim": 384,
+ "extra_width_ablation": false,
+ "trainable_parameters": 706905,
+ "cfg": {
+  "seed": 42,
+  "epochs": 10,
+  "batch_size": 128,
+  "lr": 0.0003,
+  "weight_decay": 0.01,
+  "warmup_fraction": 0.05,
+  "grad_clip": 1.0,
+  "dim": 128,
+  "heads": 2,
+  "layers": 4,
+  "ff_dim": 384,
+  "dropout": 0.1,
+  "max_length": 250
+ },
+ "precision": "bfloat16 autocast",
+ "precision_setting": "notebook",
+ "gpu": "Tesla T4",
+ "torch": "2.11.0+cu130",
+ "source_git": {
+  "branch": "mae/transformer-depth-heads",
+  "generated_from": "660c3df+kaggle notebook",
+  "preprocessing_branch": "data-preprocessing@a2153dd"
+ },
+ "data_audit": {
+  "train": {
+   "split": "train",
+   "per_class": 5000,
+   "max_length": 250,
+   "seed": 42,
+   "samples": 1725000,
+   "points": 91108557,
+   "sample_ids_json_sha256": "67e6b8afdbd1d09ece950dd56fa1f03e1495aa12423763a3e6baf9165552bf0b",
+   "sample_ids_txt_sha256": "c08a2eab8a224d06b68d30e4bc3ecf84973a47d04fbcc44a736ee74515dbd6c0",
+   "coordinate_scale": 0.12035210854952101,
+   "verification": {
+    "scale": 0.12035210854952101,
+    "scale_expected": 0.12035210854952101,
+    "scale_exact_match": true,
+    "train_total": 43988874,
+    "valid_total": 862500,
+    "min_eligible": {
+     "train": 97480,
+     "valid": 2385
+    }
+   },
+   "source": "sketchrnn *.full.npz (MD5-checked) + preprocess.ipynb v2 + run_processed.py sampling"
+  },
+  "valid": {
+   "split": "valid",
+   "per_class": 500,
+   "max_length": 250,
+   "seed": 42,
+   "samples": 172500,
+   "points": 9105528,
+   "sample_ids_json_sha256": "97160becfbfc1101c3a212d64ff5b57d3ce90b337091de026a7a0565e4e21da7",
+   "sample_ids_txt_sha256": "b03ebaf2394bce75073a9f64078ee0b2ea3ce51eb7bd39705894b5a3f150b56b",
+   "coordinate_scale": 0.12035210854952101,
+   "verification": {
+    "scale": 0.12035210854952101,
+    "scale_expected": 0.12035210854952101,
+    "scale_exact_match": true,
+    "train_total": 43988874,
+    "valid_total": 862500,
+    "min_eligible": {
+     "train": 97480,
+     "valid": 2385
+    }
+   },
+   "source": "sketchrnn *.full.npz (MD5-checked) + preprocess.ipynb v2 + run_processed.py sampling"
+  }
+ },
+ "test_split_used": false,
+ "code": "archived notebook cells 1,5,7,9,11 (hash-checked)",
+ "status": "completed",
+ "started_unix": 1795567426.5554173,
+ "resumed": false,
+ "epochs_completed": 10,
+ "best_valid_top1": 0.7281391304347826,
+ "best_epoch": 10,
+ "training_seconds": 13351.013403066001
+}
