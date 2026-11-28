@@ -1,34 +1,59 @@
-# Held-out test: validation-selected Geometry5 Transformer
+# Best model: 6-layer Geometry5 Transformer
 
-The reduced 15-epoch study selected **Geometry5, 6 Transformer layers, width128,
-4 heads, FF384** by validation accuracy before opening the test archives.
-The selected checkpoint is epoch15, with 1,037,913 parameters.
+**Recommended model from this study: the 6-layer Geometry5 Transformer.**
+It achieved the highest validation accuracy among the four configurations tested:
+**81.34%**. Its held-out test accuracy is **81.37%**, with **95.95% top-5 accuracy**.
 
-- Test top-1: **81.37%** (140,370 / 172,500 correct).
-- Test top-5: **95.95%** (165,517 / 172,500).
-- Test cross-entropy: 0.691749.
-- Validation top-1: 81.34%; test-minus-validation:
-  +0.032 percentage points.
+The model uses **6 Transformer layers, width 128, 4 attention heads and a
+feed-forward width of 384**, with 1,037,913 trainable parameters. Geometry5
+represents each pen point using five values: dx, dy, pen state, centered x and
+centered y. The selected weights are from epoch 15.
+
+## Why this model
+
+- Adding centered position features improved validation accuracy from 77.50%
+  to 79.77% at the same total parameter count.
+- Increasing depth from 4 to 6 layers improved it further to **81.34%**, with
+  more parameters.
+- Increasing attention heads from 4 to 8 reached 79.96%, only 0.19 percentage
+  points above the four-layer Geometry5 baseline.
+
+The six-layer model is therefore the recommended candidate for integration
+from these experiments. This recommendation is based on classification results;
+retrieval performance and compatibility with the demo still need evaluation.
+See the [full comparison](../RESULTS.md).
+
+## Test results
+
+- **Top-1: 81.37%** — the highest-scoring label was correct for 140,370 of
+  172,500 sketches.
+- **Top-5: 95.95%** — the correct label appeared among the five highest-scoring
+  labels for 165,517 sketches.
+- Cross-entropy loss: 0.691749.
+- Validation top-1: 81.34%; test accuracy was 0.032 percentage points higher.
+
+The model was selected using validation accuracy before the test data was opened.
+Only this selected model was evaluated on the test set.
 
 ## Data and evaluation
 
 All 345 QuickDraw categories, 500 test sketches per class from the official
-`.full.npz` **test** split. Sample eligible lengths1..250 using seed42 independently
-for test, iterating the same category order as training. All345 full archive MD5s
-were verified against the official downloader manifest. Preserve source row IDs.
+`.full.npz` **test** split. Sketches with 1–250 points were sampled using seed 42,
+independently for test, in the same category order as training. All 345 full archive
+MD5s were verified against the official downloader manifest. Source row IDs were preserved.
 This is the agreed 500-per-class test subset, not every test drawing Google hosts.
 
 Use the exact training preprocessing functions: aspect-preserving per-sketch
 bounding-box scaling, then divide by the unchanged training-fitted standard
 deviation (0.12035210854952105). Add centered XY as during training. No test
 statistics are fitted. No augmentation, gradient updates or model selection use
-test. The model is in eval mode, batch128, with the same CUDA BF16 autocast as
+test. The model is in evaluation mode, batch size 128, with the same CUDA BF16 autocast as
 validation. The selected validation score was reproduced before test inference.
 
 Only this preselected model was evaluated. The other three configurations have
 validation results only; do not rank models using these test scores. One seed and
 this result do not prove statistical significance, convergence or retrieval quality.
-Historical teammate sample equivalence remains uncertified.
+Exact sample equivalence with other project members' historical runs has not been verified.
 
 ## Evidence
 
@@ -42,10 +67,3 @@ Historical teammate sample equivalence remains uncertified.
 Raw datasets, model weights and per-example prediction arrays remain local.
 Reproduce with `python -m experiments.geometry_test_evaluation` in the documented
 local runtime; an existing saved evaluation is retained rather than overwritten.
-
-## 给组员的解释
-
-我先按验证集选择了6层Geometry5 Transformer，再固定它第15轮的最佳权重测官方
-test split。345类、每类500张，共172,500张；test top-1为81.37%，
-top-5为95.95%。整个过程不重新训练，不用test选择模型或调整参数。
-验证准确率为81.34%，两者接近，但不能单凭这一点证明没有偏差。

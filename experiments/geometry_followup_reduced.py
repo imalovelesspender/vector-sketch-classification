@@ -93,23 +93,32 @@ def publish():
         shutil.copy2(REDUCED/row['name']/'history.json',target/(row['name']+'_history.json'))
     for filename in ['summary.json','protocol.json','derivation.json']:
         shutil.copy2(REDUCED/filename,target/filename)
-    lines=['# Geometry5 reduced full-data follow-up','',
-           'User-approved simpler queue: retain Point3 control, Geometry5 base, depth6 and heads8. '
-           'Defer width256 and both deeper LSTMs. All four retained configurations use 15 epochs, '
+    best=max(rows,key=lambda r:r['valid']['top1'])
+    lines=['# Geometry5 model comparison','',
+           f"**Best validation model in this study: {best['name']}, {best['valid']['top1']:.2%}.**",'',
+           'This study compares Point3 control, Geometry5 base, depth6 and heads8. '
+           'Width256 and deeper LSTM follow-ups were deferred. All four configurations use 15 epochs, '
            'the same 345-class rebuilt data (1,725,000 train / 172,500 validation), seed42, '
-           'AdamW 0.0003 with 5% warmup + cosine decay, batch128 and BF16 autocast. No test evaluation.','',
+           'AdamW 0.0003 with 5% warmup + cosine decay, batch128 and BF16 autocast. '
+           'The table reports validation results; selected-model test results are linked below when available.','',
            '| Configuration | Best validation top-1 | Best epoch | Parameters |',
            '|---|---:|---:|---:|']
     for r in rows:
         lines.append(f"| {r['name']} | {r['valid']['top1']:.2%} | {r['best_epoch']} | {r['parameters']:,} |")
     lookup={r['name']:r for r in rows};base=lookup[NAMES[1]]['valid']['top1']
-    lines+=['','## 给组员的结论','',
-            f"- 加入中心化位置特征后，准确率由 {lookup[NAMES[0]]['valid']['top1']:.2%} 变为 {base:.2%}，变化 {(base-lookup[NAMES[0]]['valid']['top1'])*100:+.2f} 个百分点。",
-            f"- 深度从4层增加到6层：变化 {(lookup[NAMES[2]]['valid']['top1']-base)*100:+.2f} 个百分点，同时参数量增加。",
-            f"- heads从4变8：变化 {(lookup[NAMES[3]]['valid']['top1']-base)*100:+.2f} 个百分点，总参数量相同。",
-            '- Point3对照将XY两列置零，保持模型总参数量一致；并非历史的三输入投影模型。',
-            '- 这是单个seed、固定15轮预算下的验证结果。组员历史实验样本一致性尚未确认，不直接横向排名。',
-            '- 本轮没有补跑宽度或深层LSTM，不对这几项作完整训练后的结论。']
+    lines+=['','## Recommended model','',
+            f"Best validation model in this study: **{best['name']}**, {best['valid']['top1']:.2%}.",
+            '','## Findings','',
+            f"- Adding centered position features changed accuracy from {lookup[NAMES[0]]['valid']['top1']:.2%} to {base:.2%} ({(base-lookup[NAMES[0]]['valid']['top1'])*100:+.2f} percentage points).",
+            f"- Increasing depth from four to six layers changed accuracy by {(lookup[NAMES[2]]['valid']['top1']-base)*100:+.2f} percentage points, with more parameters.",
+            f"- Increasing heads from four to eight changed accuracy by {(lookup[NAMES[3]]['valid']['top1']-base)*100:+.2f} percentage points at the same total parameter count.",
+            '- The Point3 control zeros the XY columns in a five-input projection; it is not the historical three-input projection.',
+            '- Single-seed, fixed 15-epoch validation results. Historical cross-member sample identity has not been verified.',
+            '- Width and deeper LSTM follow-ups were deferred and are not evaluated in this completed study.']
+    test_readme=target/'test_selected_20261128/README.md'
+    if test_readme.exists():
+        lines+=['','## Held-out test','',
+                '[Selected-model test results and protocol](test_selected_20261128/README.md).']
     (target/'RESULTS.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
     if shared.git('branch','--show-current')!=shared.BRANCH: raise RuntimeError('Unexpected branch')
     if shared.git('diff','--cached','--name-only'): raise RuntimeError('Other staged changes exist')

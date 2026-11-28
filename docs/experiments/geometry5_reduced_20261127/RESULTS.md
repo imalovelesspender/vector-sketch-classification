@@ -1,22 +1,46 @@
-# Geometry5 reduced full-data follow-up
+# Geometry5 model comparison
 
-User-approved simpler queue: retain Point3 control, Geometry5 base, depth6 and heads8. Defer width256 and both deeper LSTMs. All four retained configurations use 15 epochs, the same 345-class rebuilt data (1,725,000 train / 172,500 validation), seed42, AdamW 0.0003 with 5% warmup + cosine decay, batch128 and BF16 autocast. The four-model table contains validation results only; the separately selected model's held-out test result is reported below.
+**Best model in this study: the 6-layer Geometry5 Transformer, with width 128,
+4 attention heads and feed-forward width 384.** It achieved **81.34% validation
+accuracy** and **81.37% test accuracy**. This is the recommended candidate from
+these experiments for model integration.
+
+## Experimental setup
+
+All four configurations use the same 345-class dataset: 1,725,000 training and
+172,500 validation sketches, or 5,000 training and 500 validation examples per
+class. Each model was trained for 15 epochs with seed 42, AdamW at learning rate
+0.0003, 5% warmup followed by cosine decay, batch size 128 and BF16 autocast.
+
+Point3 uses dx, dy and pen state. Geometry5 adds centered x and y positions.
+The Point3 control supplies zeros in the two position columns so that its total
+parameter count matches the Geometry5 baseline.
+
+## Validation results
 
 | Configuration | Best validation top-1 | Best epoch | Parameters |
 |---|---:|---:|---:|
 | transformer_point3_zero_xy_control | 77.50% | 15 | 707,161 |
 | transformer_geometry5_base | 79.77% | 15 | 707,161 |
-| transformer_geometry5_depth6 | 81.34% | 15 | 1,037,913 |
+| **transformer_geometry5_depth6 — best** | **81.34%** | 15 | 1,037,913 |
 | transformer_geometry5_heads8 | 79.96% | 15 | 707,161 |
 
-## 给组员的结论
+## Findings
 
-- 加入中心化位置特征后，准确率由 77.50% 变为 79.77%，变化 +2.27 个百分点。
-- 深度从4层增加到6层：变化 +1.57 个百分点，同时参数量增加。
-- heads从4变8：变化 +0.19 个百分点，总参数量相同。
-- Point3对照将XY两列置零，保持模型总参数量一致；并非历史的三输入投影模型。
-- 这是单个seed、固定15轮预算下的验证结果。组员历史实验样本一致性尚未确认，不直接横向排名。
-- 本轮没有补跑宽度或深层LSTM，不对这几项作完整训练后的结论。
+- **Position features helped:** Geometry5 improved accuracy by 2.27 percentage
+  points over the Point3 control at the same total parameter count.
+- **Greater depth helped most among the tested architecture changes:** six layers
+  improved accuracy by another 1.57 percentage points over the four-layer
+  Geometry5 baseline. This also increased parameter count.
+- **More attention heads had a small observed effect:** eight heads improved
+  accuracy by 0.19 percentage points at the same total parameter count.
+
+These are single-seed results under a fixed 15-epoch budget. The small head-count
+difference does not establish statistical significance. The Point3 control is a
+five-column projection with zero XY inputs, rather than the historical
+three-column projection. Width and deeper LSTM follow-ups were deferred and
+are not part of this completed study. Exact sample identity with other project
+members' historical runs has not been verified.
 
 
 ## Held-out test of the validation-selected model
