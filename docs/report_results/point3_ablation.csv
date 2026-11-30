@@ -1,0 +1,8 @@
+run,family,layers,heads,d_model,ff_dim,params,epochs,best_epoch,valid_top1,valid_top5,valid_loss,train_top1,train_hours,gpu,peak_gpu_mem_gb,test_split_used
+L2_H4_D128,depth/heads,2,4,128,384,376153,10,10,63.1,87.45,1.4335,58.77,2.15,Tesla T4,0.94,False
+L4_H4_D128,depth/heads,4,4,128,384,706905,10,10,75.81,93.89,0.9112,73.99,4.17,Tesla T4,1.57,False
+L6_H4_D128,depth/heads,6,4,128,384,1037657,10,10,78.51,94.99,0.8007,77.96,6.21,Tesla T4,2.19,False
+L4_H2_D128,depth/heads,4,2,128,384,706905,10,10,72.81,92.74,1.0261,69.99,3.71,Tesla T4,1.11,False
+L4_H8_D128,depth/heads,4,8,128,384,706905,10,10,76.15,94.1,0.895,74.77,5.37,Tesla T4,2.46,False
+width_extra_L4_H4_D64,width,4,4,64,192,189785,10,10,62.4,87.26,1.4622,58.01,3.15,Tesla T4,1.25,False
+width_extra_L4_H4_D192,width,4,4,192,576,1551705,10,10,78.56,95.01,0.8003,78.45,5.71,Tesla T4,1.89,False

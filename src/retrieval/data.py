@@ -24,6 +24,8 @@ EXPECTED_IDS_SHA256 = {
     "train": "67e6b8afdbd1d09ece950dd56fa1f03e1495aa12423763a3e6baf9165552bf0b",
     "valid": "97160becfbfc1101c3a212d64ff5b57d3ce90b337091de026a7a0565e4e21da7",
 }
+# Anson's held-out test selection (500/class, seed 42; test_data_manifest.json on anson/sketch-web-demo).
+EXPECTED_IDS_NPY_SHA256 = {"test": "2aa0f7c83039238db95d23bc7d8a646aec88a3ea934169607e189b01a9eb2fd7"}
 COORDINATE_SCALE = 0.12035210854952101  # Sihui's training-fit std (preprocess.ipynb v2)
 
 
@@ -66,8 +68,12 @@ def open_split(cache_root: str | Path, split: str, verify: bool = True):
         ids = np.load(folder / "ids.npy", mmap_mode="r", allow_pickle=False).tolist()
         meta = dict(
             categories=manifest["categories"], coordinate_scale=manifest["coordinate_scale"],
-            sample_ids_json_sha256=EXPECTED_IDS_SHA256.get(split),
+            sample_ids_json_sha256=EXPECTED_IDS_SHA256.get(split) or ids_json_sha256(ids),
         )
+        if verify and split in EXPECTED_IDS_NPY_SHA256:
+            h = hashlib.sha256((folder / "ids.npy").read_bytes()).hexdigest()
+            if h != EXPECTED_IDS_NPY_SHA256[split]:
+                raise ValueError(f"{split}: ids.npy is not Anson's 500-per-class test selection")
     if len(ids) != len(data):
         raise ValueError(f"{split}: {len(ids)} ids vs {len(data)} samples")
     if verify:

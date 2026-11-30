@@ -36,7 +36,7 @@ def main():
     client_ms, server_ms, correct = [], [], 0
     for n, j in enumerate(pick):
         a, b = split.offsets[j], split.offsets[j + 1]
-        lines = stroke3_to_polylines(np.asarray(split.points[a:b]))
+        lines = stroke3_to_polylines(np.asarray(split.points[a:b, :3]))
         body = {"format": "points", "strokes": [[[x * 400, y * 400] for x, y in l] for l in lines], "k": 5}
         t0 = time.perf_counter()
         r = client.post("/query", json=body)

@@ -1,0 +1,622 @@
+{
+  "note": "validation only; test split not used",
+  "ablation": [
+    {
+      "run": "L2_H4_D128",
+      "family": "depth/heads",
+      "layers": 2,
+      "heads": 4,
+      "d_model": 128,
+      "ff_dim": 384,
+      "params": 376153,
+      "epochs": 10,
+      "best_epoch": 10,
+      "valid_top1": 63.1,
+      "valid_top5": 87.45,
+      "valid_loss": 1.4335,
+      "train_top1": 58.77,
+      "train_hours": 2.15,
+      "gpu": "Tesla T4",
+      "peak_gpu_mem_gb": 0.94,
+      "test_split_used": false
+    },
+    {
+      "run": "L4_H4_D128",
+      "family": "depth/heads",
+      "layers": 4,
+      "heads": 4,
+      "d_model": 128,
+      "ff_dim": 384,
+      "params": 706905,
+      "epochs": 10,
+      "best_epoch": 10,
+      "valid_top1": 75.81,
+      "valid_top5": 93.89,
+      "valid_loss": 0.9112,
+      "train_top1": 73.99,
+      "train_hours": 4.17,
+      "gpu": "Tesla T4",
+      "peak_gpu_mem_gb": 1.57,
+      "test_split_used": false
+    },
+    {
+      "run": "L6_H4_D128",
+      "family": "depth/heads",
+      "layers": 6,
+      "heads": 4,
+      "d_model": 128,
+      "ff_dim": 384,
+      "params": 1037657,
+      "epochs": 10,
+      "best_epoch": 10,
+      "valid_top1": 78.51,
+      "valid_top5": 94.99,
+      "valid_loss": 0.8007,
+      "train_top1": 77.96,
+      "train_hours": 6.21,
+      "gpu": "Tesla T4",
+      "peak_gpu_mem_gb": 2.19,
+      "test_split_used": false
+    },
+    {
+      "run": "L4_H2_D128",
+      "family": "depth/heads",
+      "layers": 4,
+      "heads": 2,
+      "d_model": 128,
+      "ff_dim": 384,
+      "params": 706905,
+      "epochs": 10,
+      "best_epoch": 10,
+      "valid_top1": 72.81,
+      "valid_top5": 92.74,
+      "valid_loss": 1.0261,
+      "train_top1": 69.99,
+      "train_hours": 3.71,
+      "gpu": "Tesla T4",
+      "peak_gpu_mem_gb": 1.11,
+      "test_split_used": false
+    },
+    {
+      "run": "L4_H8_D128",
+      "family": "depth/heads",
+      "layers": 4,
+      "heads": 8,
+      "d_model": 128,
+      "ff_dim": 384,
+      "params": 706905,
+      "epochs": 10,
+      "best_epoch": 10,
+      "valid_top1": 76.15,
+      "valid_top5": 94.1,
+      "valid_loss": 0.895,
+      "train_top1": 74.77,
+      "train_hours": 5.37,
+      "gpu": "Tesla T4",
+      "peak_gpu_mem_gb": 2.46,
+      "test_split_used": false
+    },
+    {
+      "run": "width_extra_L4_H4_D64",
+      "family": "width",
+      "layers": 4,
+      "heads": 4,
+      "d_model": 64,
+      "ff_dim": 192,
+      "params": 189785,
+      "epochs": 10,
+      "best_epoch": 10,
+      "valid_top1": 62.4,
+      "valid_top5": 87.26,
+      "valid_loss": 1.4622,
+      "train_top1": 58.01,
+      "train_hours": 3.15,
+      "gpu": "Tesla T4",
+      "peak_gpu_mem_gb": 1.25,
+      "test_split_used": false
+    },
+    {
+      "run": "width_extra_L4_H4_D192",
+      "family": "width",
+      "layers": 4,
+      "heads": 4,
+      "d_model": 192,
+      "ff_dim": 576,
+      "params": 1551705,
+      "epochs": 10,
+      "best_epoch": 10,
+      "valid_top1": 78.56,
+      "valid_top5": 95.01,
+      "valid_loss": 0.8003,
+      "train_top1": 78.45,
+      "train_hours": 5.71,
+      "gpu": "Tesla T4",
+      "peak_gpu_mem_gb": 1.89,
+      "test_split_used": false
+    }
+  ],
+  "retrieval_metrics": {
+    "split": "valid",
+    "queries": 172500,
+    "database_size": 1725000,
+    "database_split": "train",
+    "model": {
+      "architecture": "stroke3_transformer",
+      "checkpoint": "~/Desktop/11785 Intro to dl/785 project/kaggle_outputs/stroke3_ablation_v1/vsc/runs/L6_H4_D128/best.pt",
+      "checkpoint_sha256": "519c8be8a772575764b8be3f4395082408435dc9ccbe10c90d307731ed4c1cd2",
+      "config": {
+        "seed": 42,
+        "epochs": 10,
+        "batch_size": 128,
+        "lr": 0.0003,
+        "weight_decay": 0.01,
+        "warmup_fraction": 0.05,
+        "grad_clip": 1.0,
+        "dim": 128,
+        "heads": 4,
+        "layers": 6,
+        "ff_dim": 384,
+        "dropout": 0.1,
+        "max_length": 250
+      },
+      "embedding_dim": 128,
+      "num_classes": 345,
+      "max_length": 250,
+      "device": "cpu",
+      "epoch": 10,
+      "best_acc": 0.7850956521739131
+    },
+    "protocol": "kNN/fusion settings chosen on validation half A (per-class random half, seed 0); half B is the reported number. Checkpoint epoch was selected on full validation accuracy.",
+    "half_B_reported": {
+      "n": 86250,
+      "classifier": {
+        "top1": 78.58,
+        "top5": 95.0
+      },
+      "knn": {
+        "top1": 77.49,
+        "top5": 92.95,
+        "k": 20,
+        "temperature": 0.05
+      },
+      "fused": {
+        "top1": 79.21,
+        "top5": 95.02,
+        "k": 10,
+        "temperature": 0.02,
+        "alpha": 0.3
+      },
+      "retrieval": {
+        "P@1": 72.12,
+        "P@5": 70.32,
+        "P@10": 69.15,
+        "P@20": 67.8,
+        "P@50": 65.6,
+        "P@100": 63.61,
+        "hit@1": 72.12,
+        "hit@5": 88.39,
+        "hit@10": 91.76,
+        "mAP@100": 67.95
+      }
+    },
+    "half_A_tuning": {
+      "n": 86250,
+      "classifier": {
+        "top1": 78.47,
+        "top5": 94.96
+      },
+      "knn": {
+        "top1": 77.19,
+        "top5": 93.02,
+        "k": 20,
+        "temperature": 0.05
+      },
+      "fused": {
+        "top1": 79.11,
+        "top5": 95.07,
+        "k": 10,
+        "temperature": 0.02,
+        "alpha": 0.3
+      },
+      "retrieval": {
+        "P@1": 72.33,
+        "P@5": 70.12,
+        "P@10": 68.97,
+        "P@20": 67.62,
+        "P@50": 65.48,
+        "P@100": 63.5,
+        "hit@1": 72.33,
+        "hit@5": 88.24,
+        "hit@10": 91.78,
+        "mAP@100": 67.82
+      }
+    },
+    "full_split": {
+      "n": 172500,
+      "classifier": {
+        "top1": 78.52,
+        "top5": 94.98
+      },
+      "knn": {
+        "top1": 77.34,
+        "top5": 92.99,
+        "k": 20,
+        "temperature": 0.05
+      },
+      "fused": {
+        "top1": 79.16,
+        "top5": 95.04,
+        "k": 10,
+        "temperature": 0.02,
+        "alpha": 0.3
+      },
+      "retrieval": {
+        "P@1": 72.22,
+        "P@5": 70.22,
+        "P@10": 69.06,
+        "P@20": 67.71,
+        "P@50": 65.54,
+        "P@100": 63.55,
+        "hit@1": 72.22,
+        "hit@5": 88.32,
+        "hit@10": 91.77,
+        "mAP@100": 67.89
+      }
+    },
+    "selected": {
+      "knn": {
+        "k": 20,
+        "temperature": 0.05,
+        "alpha": 1.0,
+        "acc_A": 0.7719188405797102,
+        "acc_B": 0.7748521739130435
+      },
+      "fused": {
+        "k": 10,
+        "temperature": 0.02,
+        "alpha": 0.3,
+        "acc_A": 0.7911420289855072,
+        "acc_B": 0.792104347826087
+      }
+    },
+    "default_knn_k10_t005": {
+      "acc_B": 77.18
+    },
+    "canvas_path_check": {
+      "n": 6900,
+      "note": "half-B validation sketches rendered to 400-px polylines and re-preprocessed",
+      "classifier_top1_cached_input": 78.88,
+      "classifier_top1_canvas_path": 78.0,
+      "agreement_with_cached": 93.97,
+      "median_len_cached": 47.0,
+      "median_len_canvas": 41.0
+    },
+    "latency_single_query": {
+      "model_device": "cpu",
+      "search_device": "mps",
+      "torch_threads": 6,
+      "preprocess_ms": {
+        "mean": 0.74,
+        "p50": 0.68,
+        "p95": 1.35,
+        "n": 500
+      },
+      "embed_ms": {
+        "mean": 4.83,
+        "p50": 4.7,
+        "p95": 7.13,
+        "n": 500
+      },
+      "predict_ms": {
+        "mean": 15.02,
+        "p50": 13.96,
+        "p95": 21.79,
+        "n": 500
+      },
+      "retrieve_top5_ms": {
+        "mean": 15.21,
+        "p50": 14.68,
+        "p95": 20.74,
+        "n": 500
+      },
+      "total_ms": {
+        "mean": 35.8,
+        "p50": 34.77,
+        "p95": 45.02,
+        "n": 500
+      }
+    },
+    "latency_single_query_cpu_search": {
+      "preprocess_ms": {
+        "mean": 0.61,
+        "p50": 0.56,
+        "p95": 1.06,
+        "n": 200
+      },
+      "embed_ms": {
+        "mean": 3.19,
+        "p50": 3.12,
+        "p95": 4.22,
+        "n": 200
+      },
+      "predict_ms": {
+        "mean": 25.37,
+        "p50": 24.89,
+        "p95": 27.98,
+        "n": 200
+      },
+      "retrieve_top5_ms": {
+        "mean": 25.64,
+        "p50": 25.19,
+        "p95": 28.34,
+        "n": 200
+      },
+      "total_ms": {
+        "mean": 54.81,
+        "p50": 53.89,
+        "p95": 60.24,
+        "n": 200
+      }
+    }
+  },
+  "http_latency": {
+    "endpoint": "/query (k=5, strokes included)",
+    "n": 300,
+    "client_round_trip_ms": {
+      "mean": 33.01,
+      "p50": 32.6,
+      "p95": 36.9
+    },
+    "server_processing_ms": {
+      "mean": 30.25,
+      "p50": 29.8,
+      "p95": 33.6
+    },
+    "label_correct_in_sample": 77.33,
+    "note": "sequential requests from the same machine; validation sketches"
+  },
+  "real_backend_verification": {
+    "served": {
+      "health": {
+        "status": "ok",
+        "api_version": "1.0",
+        "database_size": 1725000,
+        "model": "stroke3_transformer"
+      },
+      "checkpoint_sha256": "519c8be8a772575764b8be3f4395082408435dc9ccbe10c90d307731ed4c1cd2",
+      "architecture": "stroke3_transformer",
+      "config": {
+        "layers": 6,
+        "heads": 4,
+        "dim": 128,
+        "ff_dim": 384
+      },
+      "database_size": 1725000,
+      "database_split": "train",
+      "settings": {
+        "knn_k": 10,
+        "knn_temperature": 0.02,
+        "fusion_alpha": 0.3,
+        "default_method": "fused"
+      }
+    },
+    "self_retrieval_train": {
+      "n": 100,
+      "rank1_is_itself": 100,
+      "min_similarity": 1.0,
+      "exclude_ids_removes_it": 100
+    },
+    "validation_queries": {
+      "n": 1035,
+      "per_class": 3,
+      "drawn_at_px": 600.0,
+      "endpoint": "/query (format=points)",
+      "precision_at_5": 69.76,
+      "top1_accuracy": {
+        "classifier": 77.0,
+        "knn": 74.59,
+        "fused": 77.0,
+        "served_label": 77.0
+      },
+      "examples": [
+        {
+          "query_id": "The Eiffel Tower/full/valid/317",
+          "truth": "The Eiffel Tower",
+          "predicted": "The Eiffel Tower",
+          "top5": [
+            [
+              "The Eiffel Tower/full/train/60213",
+              "The Eiffel Tower",
+              0.973116
+            ],
+            [
+              "The Eiffel Tower/full/train/107861",
+              "The Eiffel Tower",
+              0.967291
+            ],
+            [
+              "The Eiffel Tower/full/train/52498",
+              "The Eiffel Tower",
+              0.961358
+            ],
+            [
+              "The Eiffel Tower/full/train/40532",
+              "The Eiffel Tower",
+              0.957402
+            ],
+            [
+              "The Eiffel Tower/full/train/11994",
+              "The Eiffel Tower",
+              0.9571
+            ]
+          ]
+        },
+        {
+          "query_id": "The Eiffel Tower/full/valid/2321",
+          "truth": "The Eiffel Tower",
+          "predicted": "The Eiffel Tower",
+          "top5": [
+            [
+              "The Eiffel Tower/full/train/47102",
+              "The Eiffel Tower",
+              0.958201
+            ],
+            [
+              "The Eiffel Tower/full/train/91288",
+              "The Eiffel Tower",
+              0.928578
+            ],
+            [
+              "The Eiffel Tower/full/train/80929",
+              "The Eiffel Tower",
+              0.912736
+            ],
+            [
+              "The Eiffel Tower/full/train/1419",
+              "The Eiffel Tower",
+              0.90674
+            ],
+            [
+              "The Eiffel Tower/full/train/117874",
+              "The Eiffel Tower",
+              0.901247
+            ]
+          ]
+        },
+        {
+          "query_id": "The Eiffel Tower/full/valid/1200",
+          "truth": "The Eiffel Tower",
+          "predicted": "The Eiffel Tower",
+          "top5": [
+            [
+              "The Eiffel Tower/full/train/29306",
+              "The Eiffel Tower",
+              0.789819
+            ],
+            [
+              "The Eiffel Tower/full/train/104979",
+              "The Eiffel Tower",
+              0.769022
+            ],
+            [
+              "The Eiffel Tower/full/train/109250",
+              "The Eiffel Tower",
+              0.766326
+            ],
+            [
+              "The Eiffel Tower/full/train/106687",
+              "The Eiffel Tower",
+              0.753103
+            ],
+            [
+              "The Eiffel Tower/full/train/45245",
+              "The Eiffel Tower",
+              0.751707
+            ]
+          ]
+        },
+        {
+          "query_id": "The Great Wall of China/full/valid/1804",
+          "truth": "The Great Wall of China",
+          "predicted": "spreadsheet",
+          "top5": [
+            [
+              "fence/full/train/104903",
+              "fence",
+              0.779798
+            ],
+            [
+              "spreadsheet/full/train/131037",
+              "spreadsheet",
+              0.774057
+            ],
+            [
+              "spreadsheet/full/train/20662",
+              "spreadsheet",
+              0.770722
+            ],
+            [
+              "spreadsheet/full/train/18785",
+              "spreadsheet",
+              0.754023
+            ],
+            [
+              "spreadsheet/full/train/110618",
+              "spreadsheet",
+              0.743228
+            ]
+          ]
+        },
+        {
+          "query_id": "The Great Wall of China/full/valid/1251",
+          "truth": "The Great Wall of China",
+          "predicted": "river",
+          "top5": [
+            [
+              "river/full/train/89344",
+              "river",
+              0.931748
+            ],
+            [
+              "river/full/train/104749",
+              "river",
+              0.930898
+            ],
+            [
+              "snake/full/train/25389",
+              "snake",
+              0.92115
+            ],
+            [
+              "river/full/train/57299",
+              "river",
+              0.912155
+            ],
+            [
+              "ocean/full/train/98618",
+              "ocean",
+              0.911605
+            ]
+          ]
+        }
+      ]
+    },
+    "anson_frontend_path": {
+      "n": 1035,
+      "preprocess": "origin/retrieval-frontend frontend/preprocess.py (box 255, RDP 2, rounding)",
+      "endpoint": "/classify",
+      "top1_accuracy": 77.0,
+      "precision_at_5": 68.62,
+      "same_label_as_points_path": 94.01,
+      "median_length": 37.0,
+      "latency_ms": {
+        "p50": 33.03,
+        "p95": 36.63,
+        "mean": 33.44,
+        "n": 1035
+      }
+    },
+    "latency_round_trip_ms": {
+      "/query k=5 with strokes": {
+        "p50": 34.54,
+        "p95": 37.97,
+        "mean": 34.69,
+        "n": 1025
+      },
+      "/predict": {
+        "p50": 32.44,
+        "p95": 35.91,
+        "mean": 32.7,
+        "n": 1025
+      },
+      "/retrieve stroke3 k=5": {
+        "p50": 28.54,
+        "p95": 30.18,
+        "mean": 28.73,
+        "n": 90
+      }
+    },
+    "failures": [],
+    "passed": true
+  }
+}

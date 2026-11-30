@@ -70,7 +70,7 @@ def latency(service: RetrievalService, split, indices, warmup=20):
     rows = {"preprocess_ms": [], "embed_ms": [], "predict_ms": [], "retrieve_top5_ms": [], "total_ms": []}
     for n, j in enumerate(indices):
         a, b = split.offsets[j], split.offsets[j + 1]
-        lines = stroke3_to_polylines(np.asarray(split.points[a:b]))
+        lines = stroke3_to_polylines(np.asarray(split.points[a:b, :3]))
         payload = {"format": "points", "strokes": [[[x * 400, y * 400] for x, y in l] for l in lines]}
         t0 = time.perf_counter()
         from src.retrieval.preprocess import prepare_input
@@ -103,10 +103,15 @@ def main():
     ap.add_argument("--search-device", default="auto")
     ap.add_argument("--chunk", type=int, default=128)
     ap.add_argument("--latency-queries", type=int, default=520)
+    ap.add_argument("--embed-device", default=None, help="device for bulk query embedding (default: --device)")
+    ap.add_argument("--settings", default=None,
+                    help="test only: prediction_settings.json chosen on validation (no tuning on test)")
     ap.add_argument("--canvas-check", type=int, default=20, help="valid sketches per class for the canvas-path check")
     args = ap.parse_args()
     if args.split == "test" and not args.allow_test:
         raise SystemExit("Refusing to evaluate on test without --allow-test (keep the test split for the final run).")
+    if args.split == "test" and not args.settings:
+        raise SystemExit("Test evaluation needs --settings from the validation run; nothing is tuned on test.")
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
 
@@ -128,7 +133,8 @@ def main():
         emb = np.load(emb_path)
     else:
         t0 = time.perf_counter()
-        emb = embed_split(model, split, np.arange(len(split)), 512, log_every=100)
+        emb_model = load_model(args.checkpoint, device=args.embed_device) if args.embed_device else model
+        emb = embed_split(emb_model, split, np.arange(len(split)), 512, log_every=100)
         print(f"embedded {len(emb):,} queries in {time.perf_counter() - t0:.0f}s", flush=True)
         np.save(emb_path, emb)
     logits = model.classify_from_embedding(torch.from_numpy(emb)).cpu().numpy()
@@ -162,9 +168,33 @@ def main():
         r["mAP@100"] = pct(((prec * s).sum(1) / denom).mean())
         return r
 
+    probs = probs.astype(np.float32)
+    if args.split == "test":
+        st = json.loads(Path(args.settings).read_text())
+        if st.get("checkpoint_sha256") != model.checkpoint_sha256:
+            raise SystemExit("settings were chosen for a different checkpoint")
+        kd = knn_vote(nlab, nsim, C, st["knn_k_vote_only"], st["knn_temperature_vote_only"]) \
+            if "knn_k_vote_only" in st else knn_vote(nlab, nsim, C, st["knn_k"], st["knn_temperature"])
+        fd = (1 - st["fusion_alpha"]) * probs + st["fusion_alpha"] * knn_vote(nlab, nsim, C, st["knn_k"], st["knn_temperature"])
+        allm = np.ones(len(y), bool)
+        results = dict(
+            split="test", queries=int(len(y)), database_size=len(db), database_split=db.meta["split"],
+            model=model.describe(), settings_from=str(args.settings), settings=st,
+            protocol="held-out test; all settings fixed on validation beforehand; nothing tuned on test",
+            test=dict(n=int(len(y)),
+                      classifier=dict(top1=pct(acc(probs, y)), top5=pct(top5(probs, y))),
+                      knn=dict(top1=pct(acc(kd, y)), top5=pct(top5(kd, y)),
+                               k=st.get("knn_k_vote_only", st["knn_k"]),
+                               temperature=st.get("knn_temperature_vote_only", st["knn_temperature"])),
+                      fused=dict(top1=pct(acc(fd, y)), top5=pct(top5(fd, y)), k=st["knn_k"],
+                                 temperature=st["knn_temperature"], alpha=st["fusion_alpha"]),
+                      retrieval=retrieval_metrics(allm)))
+        (out / "metrics_test.json").write_text(json.dumps(results, indent=2) + "\n")
+        print(json.dumps(results["test"], indent=2))
+        return
+
     # ---- hyper-parameter grid, chosen on half A ----
     grid = []
-    probs = probs.astype(np.float32)
     for k in KNN_KS:
         for t in TEMPS:
             d = knn_vote(nlab, nsim, C, k, t).astype(np.float32)
@@ -206,6 +236,7 @@ def main():
     settings = dict(knn_k=best_fused["k"], knn_temperature=best_fused["temperature"],
                     fusion_alpha=best_fused["alpha"],
                     default_method="fused" if best_fused["acc_A"] > max(g["acc_A"] for g in grid if g["alpha"] == 0) else "classifier",
+                    knn_k_vote_only=best_knn["k"], knn_temperature_vote_only=best_knn["temperature"],
                     chosen_on=f"{args.split} half A", checkpoint_sha256=model.checkpoint_sha256)
     (out / "prediction_settings.json").write_text(json.dumps(settings, indent=2) + "\n")
 
@@ -220,7 +251,7 @@ def main():
     canvas_pred, lens_in, lens_out = [], [], []
     for j in sub:
         a, b = split.offsets[j], split.offsets[j + 1]
-        lines = stroke3_to_polylines(np.asarray(split.points[a:b]))
+        lines = stroke3_to_polylines(np.asarray(split.points[a:b, :3]))
         s3, info = prepare_input({"format": "points", "strokes": [[[x * 400, yy * 400] for x, yy in l] for l in lines]})
         e = model.embed(torch.from_numpy(s3)[None], torch.tensor([len(s3)]))
         canvas_pred.append(int(model.classify_from_embedding(e).argmax(1)))

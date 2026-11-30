@@ -1,0 +1,4 @@
+model,split,queries,database,P@1,P@5,P@10,P@20,P@50,P@100,hit@1,hit@5,hit@10,mAP@100,classifier_top1,knn_top1,fused_top1
+Point3 L6_H4_D128,valid half B (reported),86250,train (1725000 sketches),72.12,70.32,69.15,67.8,65.6,63.61,72.12,88.39,91.76,67.95,78.58,77.49,79.21
+Point3 L6_H4_D128,valid half A (tuning),86250,train (1725000 sketches),72.33,70.12,68.97,67.62,65.48,63.5,72.33,88.24,91.78,67.82,78.47,77.19,79.11
+Point3 L6_H4_D128,valid full,172500,train (1725000 sketches),72.22,70.22,69.06,67.71,65.54,63.55,72.22,88.32,91.77,67.89,78.52,77.34,79.16

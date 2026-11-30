@@ -218,5 +218,87 @@ class RetrievalBackendTest(unittest.TestCase):
         self.assertEqual(client.post("/query", json={"strokes": [[1, 2, 3]], "format": "bogus"}).status_code, 422)
 
 
+def write_geometry5_cache(root: Path, per_class: dict, rng):
+    """Anson's memmap layout: points [N,5] via his geometry5(), ids.npy, manifest.json."""
+    from experiments.geometry_ablation.data import geometry5
+    from src.retrieval.data import COORDINATE_SCALE
+    for split, n in per_class.items():
+        folder = root / split
+        folder.mkdir(parents=True)
+        seqs, labels, ids = [], [], []
+        for c, name in enumerate(CATS):
+            for i in range(n):
+                seqs.append(geometry5(shape(c, rng), COORDINATE_SCALE)); labels.append(c)
+                ids.append(f"{name}/full/{split}/{i}")
+        lengths = np.array([len(s) for s in seqs])
+        np.save(folder / "points.npy", np.concatenate(seqs).astype(np.float32))
+        np.save(folder / "offsets.npy", np.concatenate([[0], np.cumsum(lengths)]).astype(np.int64))
+        np.save(folder / "labels.npy", np.array(labels, dtype=np.int64))
+        np.save(folder / "ids.npy", np.array(ids, dtype="<U100"))
+    (root / "manifest.json").write_text(json.dumps(dict(
+        categories=CATS, coordinate_scale=COORDINATE_SCALE,
+        input_columns=["dx", "dy", "pen_up", "centered_x", "centered_y"])))
+
+
+class Geometry5BackendTest(unittest.TestCase):
+    """Same API on Anson's Geometry5 architecture (tiny random-init weights)."""
+
+    @classmethod
+    def setUpClass(cls):
+        from experiments.geometry_followup.models import Classifier
+        from src.retrieval.data import COORDINATE_SCALE
+        cls.tmp = tempfile.TemporaryDirectory()
+        root = Path(cls.tmp.name)
+        cls.cache = root / "g5cache"
+        write_geometry5_cache(cls.cache, {"train": 15, "valid": 4}, np.random.default_rng(1))
+        torch.manual_seed(0)
+        cfg = dict(width=32, depth=1, heads=2, ff_dim=64, dropout=0.1, name="tiny_geometry5", zero_xy=False)
+        net = Classifier(cfg, classes=len(CATS))
+        cls.ckpt = root / "tiny_geometry5_random_init.pt"
+        torch.save(dict(model_state=net.state_dict(), config=cfg, classes=CATS,
+                        coordinate_scale=COORDINATE_SCALE, epoch=0), cls.ckpt)
+        cls.model = M.load_model(cls.ckpt, device="cpu")
+        cls.db_dir = root / "g5db"
+        build_database(cls.model, cls.cache, cls.db_dir, verify=False)
+        cls.service = RetrievalService(str(cls.ckpt), str(cls.db_dir), device="cpu",
+                                       settings=PredictionSettings(knn_k=5, knn_temperature=0.05, fusion_alpha=0.5))
+
+    @classmethod
+    def tearDownClass(cls):
+        from src.api import app as api_module
+        api_module.SERVICE = None
+        cls.tmp.cleanup()
+
+    def test_architecture_and_live_features(self):
+        self.assertEqual(self.model.architecture, "geometry5_transformer")
+        self.assertEqual(self.model.classes, CATS)
+        split = self.service.split
+        x5, lengths, _ = split.batch(np.arange(0, 60, 7))
+        # live queries arrive as 3 columns; the model must rebuild Anson's centered x/y exactly
+        torch.testing.assert_close(self.model.embed(x5[:, :, :3].contiguous(), lengths),
+                                   self.model.embed(x5, lengths), atol=1e-5, rtol=1e-5)
+
+    def test_self_retrieval_and_api(self):
+        from fastapi.testclient import TestClient
+        from src.api.app import create_app
+        split, db = self.service.split, self.service.db
+        j = 23
+        a, b = split.offsets[j], split.offsets[j + 1]
+        s3 = np.asarray(split.points[a:b, :3])
+        client = TestClient(create_app(config={}, service=self.service))
+        q = client.post("/query", json={"format": "stroke3", "strokes": s3.tolist(), "k": 5}).json()
+        self.assertEqual(q["results"][0]["id"], db.ids[j])
+        self.assertAlmostEqual(q["results"][0]["similarity"], 1.0, places=4)
+        self.assertEqual(len(q["results"][0]["strokes"]), int(s3[:, 2].sum()) + (s3[-1, 2] == 0))
+        c = client.post("/classify", json={"format": "stroke3", "points": s3.tolist(), "length": len(s3),
+                                            "top_k": 3}).json()
+        self.assertEqual(c["neighbors"][0]["id"], db.ids[j])
+        self.assertEqual(len(c["neighbors"][0]["points"][0]), 3)  # stroke-3 for the frontend, not 5 columns
+        self.assertIn(c["predictions"][0]["label"], CATS)
+        r = client.post("/query", json={"strokes": [[[0, 0], [40, 10], [80, 0]], [[10, 30], [70, 30]]]})
+        self.assertEqual(r.status_code, 200, r.text)
+        self.assertEqual(client.get("/health").json()["model"], "geometry5_transformer")
+
+
 if __name__ == "__main__":
     unittest.main()

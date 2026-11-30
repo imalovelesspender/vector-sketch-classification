@@ -47,6 +47,8 @@ def main():
     ap.add_argument("--n-valid", type=int, default=1035, help="validation queries (3 per class by default)")
     ap.add_argument("--n-self", type=int, default=100)
     ap.add_argument("--canvas-px", type=float, default=600.0, help="size the sketches are 'drawn' at")
+    ap.add_argument("--database", default=None,
+                    help="database dir; needed when it indexes a per-class subset (self-retrieval then samples from it)")
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
 
@@ -65,7 +67,7 @@ def main():
     check(info["model"]["checkpoint_sha256"] == sha, "server checkpoint SHA differs from --checkpoint")
     check(info["database"]["model"]["checkpoint_sha256"] == sha, "database built from another checkpoint")
     report["served"] = dict(health=health, checkpoint_sha256=sha, architecture=info["model"]["architecture"],
-                            config={k: info["model"]["config"][k] for k in ("layers", "heads", "dim", "ff_dim")},
+                            config=info["model"]["config"],
                             database_size=info["database"]["size"], database_split=info["database"]["split"],
                             settings=info["settings"])
     categories = client.get("/categories").json()["categories"]
@@ -76,12 +78,14 @@ def main():
 
     def s3(split, j):
         a, b = split.offsets[j], split.offsets[j + 1]
-        return np.asarray(split.points[a:b])
+        return np.asarray(split.points[a:b, :3])
 
     # 2. exact self-retrieval of database sketches
     rng = np.random.default_rng(3)
     self_ok, self_sims, excl_ok, lat_self = 0, [], 0, []
-    for j in rng.choice(len(train), args.n_self, replace=False):
+    pool = np.load(Path(args.database) / "cache_indices.npy") if args.database else np.arange(len(train))
+    check(len(pool) == info["database"]["size"], "database size differs from --database / train split")
+    for j in rng.choice(pool, args.n_self, replace=False):
         body = {"format": "stroke3", "strokes": s3(train, j).tolist(), "k": 5, "include_strokes": False}
         t0 = time.perf_counter(); r = client.post("/retrieve", json=body).json(); lat_self.append(1000 * (time.perf_counter() - t0))
         self_ok += r["results"][0]["id"] == train_ids[j]
