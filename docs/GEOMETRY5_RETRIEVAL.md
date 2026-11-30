@@ -14,7 +14,7 @@ $env:RETRIEVAL_CACHE_ROOT = "<path to geometry5_full_cache_20261118>"
 $env:RETRIEVAL_DATABASE = "<new directory for the Geometry5 embedding database>"
 $env:RETRIEVAL_CONFIG = "configs/retrieval_backend.geometry5.example.json"
 
-python scripts/build_embedding_db.py --checkpoint $env:RETRIEVAL_CHECKPOINT --cache-root $env:RETRIEVAL_CACHE_ROOT --out $env:RETRIEVAL_DATABASE --device auto --batch-size 256
+python scripts/build_embedding_db.py --checkpoint $env:RETRIEVAL_CHECKPOINT --cache-root $env:RETRIEVAL_CACHE_ROOT --out $env:RETRIEVAL_DATABASE --device auto --batch-size 128
 python -m uvicorn src.api.app:create_app --factory --host 127.0.0.1 --port 8000
 ```
 
