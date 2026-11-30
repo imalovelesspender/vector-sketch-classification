@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Draw a sketch and find similar drawings in QuickDraw.">
+  <title>Sketch Search</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell header-inner">
+      <div class="wordmark">
+        <span class="brand-mark" aria-hidden="true">↝</span>
+        <span>Sketch Search</span>
+      </div>
+      <div class="connection">
+        <span id="connection-mode" class="mode">Preview mode</span>
+        <button id="open-settings" class="quiet" type="button">Backend settings</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="intro">
+      <h1>Draw a sketch.<br class="mobile-break"> Find a match.</h1>
+      <p>Draw with your mouse or finger to predict a category and find similar sketches.</p>
+    </div>
+
+    <div class="workspace">
+      <section class="panel drawing-panel" aria-labelledby="draw-heading">
+        <div class="panel-header">
+          <h2 id="draw-heading">Drawing board</h2>
+          <div class="actions">
+            <button id="undo" class="quiet" type="button">Undo</button>
+            <button id="clear" class="quiet" type="button">Clear</button>
+          </div>
+        </div>
+        <div class="drawing-area">
+          <canvas id="drawing" width="720" height="420" aria-label="Freehand drawing board"></canvas>
+          <div class="canvas-hint" id="canvas-hint" hidden>Draw here</div>
+        </div>
+        <div class="toolbar">
+          <div class="examples" aria-label="Example sketches">
+            <span>Examples</span>
+            <button type="button" class="example" data-example="cat">Cat</button>
+            <button type="button" class="example" data-example="fish">Fish</button>
+            <button type="button" class="example" data-example="house">House</button>
+          </div>
+          <button id="analyze" class="primary" type="button">Find matches</button>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite">Showing a sample result for the cat drawing.</p>
+      </section>
+
+      <section class="panel prediction-panel" aria-labelledby="prediction-heading">
+        <div class="panel-header">
+          <h2 id="prediction-heading">Predictions</h2>
+          <span id="prediction-source" class="tag" hidden></span>
+        </div>
+        <p id="prediction-empty" class="empty-state" hidden>Find matches to see the predicted categories.</p>
+        <div id="prediction-result" hidden>
+          <div class="best">
+            <div>
+              <p>Top category</p>
+              <strong id="best-label"></strong>
+            </div>
+            <strong id="best-score"></strong>
+          </div>
+          <ol id="predictions" class="predictions"></ol>
+        </div>
+      </section>
+    </div>
+
+    <section class="neighbors-section" aria-labelledby="neighbors-heading">
+      <div class="neighbors-heading">
+        <div>
+          <h2 id="neighbors-heading">Similar sketches</h2>
+          <p id="neighbors-caption">Training sketches ranked by similarity.</p>
+        </div>
+        <span id="latency" class="latency" hidden></span>
+      </div>
+      <p id="neighbors-empty" class="panel empty-state" hidden>Matching drawings will appear here.</p>
+      <ol id="neighbors" class="neighbors"></ol>
+    </section>
+  </main>
+
+  <dialog id="settings" aria-labelledby="settings-heading">
+    <form id="settings-form">
+      <h2 id="settings-heading">Backend settings</h2>
+      <p>Connect to the sketch retrieval service to analyze your own drawings.</p>
+      <label for="api-url">Backend URL</label>
+      <input id="api-url" name="api-url" type="url" placeholder="http://127.0.0.1:8000" required>
+      <p id="settings-error" class="field-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button id="preview-mode" type="button" class="quiet">Use preview</button>
+        <button id="close-settings" type="button" class="quiet">Cancel</button>
+        <button type="submit" class="primary">Connect</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
