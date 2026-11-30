@@ -82,6 +82,10 @@ class RetrievalBackendTest(unittest.TestCase):
 
     @classmethod
     def tearDownClass(cls):
+        from src.api import app as api_module
+
+        api_module.SERVICE = None
+        cls.service = None
         cls.tmp.cleanup()
 
     def test_model_reuse_and_embedding(self):

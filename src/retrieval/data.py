@@ -53,9 +53,21 @@ def open_split(cache_root: str | Path, split: str, verify: bool = True):
     """Return (CachedSplit, ids, metadata). ``verify`` checks IDs/labels against the expected hashes."""
     cache_root = Path(cache_root)
     folder = cache_root / split
-    meta = json.loads((folder / "metadata.json").read_text(encoding="utf-8"))
-    ids = read_ids(folder)
     data = _cached_split_class(cache_root)(split)
+    if (folder / "metadata.json").is_file():
+        meta = json.loads((folder / "metadata.json").read_text(encoding="utf-8"))
+        ids = read_ids(folder)
+    else:
+        manifest = json.loads((cache_root / "manifest.json").read_text(encoding="utf-8"))
+        if manifest.get("input_columns") != ["dx", "dy", "pen_up", "centered_x", "centered_y"]:
+            raise ValueError("Unsupported rebuilt cache feature layout")
+        if data.points.ndim != 2 or data.points.shape[1] != 5:
+            raise ValueError("The rebuilt cache must contain five columns")
+        ids = np.load(folder / "ids.npy", mmap_mode="r", allow_pickle=False).tolist()
+        meta = dict(
+            categories=manifest["categories"], coordinate_scale=manifest["coordinate_scale"],
+            sample_ids_json_sha256=EXPECTED_IDS_SHA256.get(split),
+        )
     if len(ids) != len(data):
         raise ValueError(f"{split}: {len(ids)} ids vs {len(data)} samples")
     if verify:

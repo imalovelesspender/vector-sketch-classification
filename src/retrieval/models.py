@@ -77,9 +77,36 @@ def build_stroke3_transformer(ckpt: dict) -> nn.Module:
     return model
 
 
+def build_geometry5_transformer(ckpt: dict) -> nn.Module:
+    from experiments.geometry_followup.models import Classifier
+    from .data import COORDINATE_SCALE
+
+    scale = float(ckpt["coordinate_scale"])
+    if not math.isclose(scale, COORDINATE_SCALE, rel_tol=1e-12, abs_tol=0):
+        raise ValueError("Geometry5 checkpoint uses a different coordinate scale")
+
+    class Geometry5Classifier(Classifier):
+        def embed(self, strokes, lengths):
+            if strokes.shape[-1] == 3:
+                # Live canvas queries arrive as normalized deltas and pen flags.
+                # Training-cache batches already contain the exact five features.
+                valid = torch.arange(strokes.shape[1], device=strokes.device)[None, :] < lengths[:, None]
+                clean = strokes.masked_fill(~valid[:, :, None], 0)
+                xy = clean[:, :, :2].cumsum(dim=1) * scale
+                center = xy.masked_fill(~valid[:, :, None], 0).sum(dim=1, keepdim=True)
+                center = center / lengths[:, None, None]
+                strokes = torch.cat([clean, (xy - center).masked_fill(~valid[:, :, None], 0)], dim=-1)
+            return super().embed(strokes, lengths)
+
+    model = Geometry5Classifier(ckpt["config"], classes=len(ckpt["classes"]))
+    model.load_state_dict(ckpt["model_state"], strict=True)
+    return model
+
+
 # name -> builder(checkpoint_dict) -> nn.Module with .embed(strokes, lengths) and .head
 BUILDERS: dict[str, Callable[[dict], nn.Module]] = {
     "stroke3_transformer": build_stroke3_transformer,
+    "geometry5_transformer": build_geometry5_transformer,
 }
 
 
@@ -87,6 +114,10 @@ def infer_architecture(ckpt: dict) -> str:
     if "architecture" in ckpt:
         return ckpt["architecture"]
     cfg = ckpt.get("config", {})
+    if "width" in cfg and "zero_xy" in cfg and "coordinate_scale" in ckpt:
+        projection = ckpt.get("model_state", {}).get("input.weight")
+        if projection is not None and projection.ndim == 2 and projection.shape[1] == 5:
+            return "geometry5_transformer"
     if all(k in cfg for k in TRANSFORMER_KEYS) and "encoder.cls" in ckpt.get("model_state", {}):
         return "stroke3_transformer"
     raise ValueError("Cannot infer architecture; pass architecture= explicitly.")
@@ -120,6 +151,7 @@ class SketchModel:
     embedding_dim: int
     num_classes: int
     extra: dict = field(default_factory=dict)
+    classes: list[str] | None = None
 
     @torch.inference_mode()
     def embed(self, strokes: torch.Tensor, lengths: torch.Tensor) -> torch.Tensor:
@@ -145,9 +177,14 @@ def load_model(checkpoint: str | Path, architecture: str | None = None, device: 
     dev = pick_device(device)
     module.to(dev)
     cfg = dict(ckpt.get("config", {}))
-    emb_dim = int(getattr(module.encoder, "embedding_dim", module.head.in_features))
+    emb_dim = int(module.head.in_features)
     extra = {k: ckpt[k] for k in ("epoch", "best_acc") if k in ckpt}
+    if arch == "geometry5_transformer":
+        extra["coordinate_scale"] = float(ckpt["coordinate_scale"])
+        if "valid" in ckpt:
+            extra["best_acc"] = ckpt["valid"]["top1"]
     return SketchModel(module=module, architecture=arch, checkpoint_path=str(Path(checkpoint).resolve()),
                        checkpoint_sha256=file_sha256(checkpoint), config=cfg, device=dev,
                        max_length=int(cfg.get("max_length", 250)), embedding_dim=emb_dim,
-                       num_classes=int(module.head.out_features), extra=extra)
+                       num_classes=int(module.head.out_features), extra=extra,
+                       classes=ckpt.get("classes") if arch == "geometry5_transformer" else None)

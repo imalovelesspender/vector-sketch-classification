@@ -60,8 +60,13 @@ def build_database(model: SketchModel, cache_root, out, split_name: str = "train
     out = Path(out)
     if out.exists() and any(out.iterdir()):
         raise FileExistsError(f"{out} exists and is not empty")
-    out.mkdir(parents=True, exist_ok=True)
     split, ids, meta = open_split(cache_root, split_name, verify=verify)
+    if model.classes is not None and model.classes != meta["categories"]:
+        raise ValueError("Checkpoint class order does not match the training cache")
+    if model.architecture == "geometry5_transformer":
+        if not np.isclose(meta["coordinate_scale"], model.extra["coordinate_scale"], rtol=1e-12, atol=0):
+            raise ValueError("Checkpoint coordinate scale does not match the training cache")
+    out.mkdir(parents=True, exist_ok=True)
     labels = np.asarray(split.labels)
     if per_class:
         idx = np.concatenate([np.flatnonzero(labels == c)[:per_class] for c in range(len(meta["categories"]))])
@@ -177,6 +182,8 @@ class RetrievalService:
                              f"model {self.model.checkpoint_sha256[:12]})")
         if self.model.num_classes != len(self.db.categories):
             raise ValueError("classifier classes and database categories differ")
+        if self.model.classes is not None and self.model.classes != self.db.categories:
+            raise ValueError("classifier class order and database categories differ")
         self.settings = settings or PredictionSettings()
         root = cache_root or self.db.meta.get("cache_root")
         self.split = None
@@ -195,7 +202,7 @@ class RetrievalService:
             return None
         j = int(self.db.cache_indices[index])
         a, b = self.split.offsets[j], self.split.offsets[j + 1]
-        return stroke3_to_polylines(np.asarray(self.split.points[a:b]))
+        return stroke3_to_polylines(np.asarray(self.split.points[a:b, :3]))
 
     def sketch_stroke3(self, index: int):
         """Model-space stroke-3 rows of a database sketch (what Anson's frontend renders)."""
@@ -203,7 +210,7 @@ class RetrievalService:
             return None
         j = int(self.db.cache_indices[index])
         a, b = self.split.offsets[j], self.split.offsets[j + 1]
-        return np.asarray(self.split.points[a:b]).round(5).tolist()
+        return np.asarray(self.split.points[a:b, :3]).round(5).tolist()
 
     def _exclude(self, exclude_ids):
         return {self.db.id_to_index[s] for s in (exclude_ids or []) if s in self.db.id_to_index}
