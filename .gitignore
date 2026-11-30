@@ -27,3 +27,6 @@ results/*
 !results/.gitkeep
 !results/README.md
 .local_packages/
+
+# W&B local run files
+wandb/

@@ -88,22 +88,67 @@ def main():
     print(f"wrote {out}/point3_ablation.csv, point3_ablation_history.csv, retrieval_point3.csv, summary.json")
 
     if a.wandb_project:
-        import wandb
-        for row in ablation:
-            run = wandb.init(project=a.wandb_project, entity=a.wandb_entity, name=f"point3_{row['run']}",
-                             job_type="point3_ablation", group="point3_transformer_ablation",
-                             config={k: row[k] for k in ("layers", "heads", "d_model", "ff_dim", "params", "epochs")},
-                             reinit=True)
-            for h in (h for h in history if h["run"] == row["run"]):
-                run.log({k: v for k, v in h.items() if k != "run"}, step=h["epoch"])
-            run.summary.update({k: row[k] for k in ("valid_top1", "valid_top5", "valid_loss", "train_hours")})
-            run.finish()
-        run = wandb.init(project=a.wandb_project, entity=a.wandb_entity, name="retrieval_point3_L6_H4_D128",
-                         job_type="retrieval_eval", group="retrieval", config=m["model"]["config"], reinit=True)
-        run.summary.update({f"halfB/{k}": v for k, v in rows[0].items() if isinstance(v, (int, float))})
-        run.summary.update({"latency/query_p50_ms": ver["latency_round_trip_ms"]["/query k=5 with strokes"]["p50"]})
+        upload_wandb(a, out, ablation, history, rows, m, ver)
+
+
+def upload_wandb(a, out, ablation, history, rows, m, ver):
+    """One W&B run per ablation config (per-epoch curves) + one retrieval run + one summary run with tables
+    and the source JSON/CSV files as a versioned artifact. Values are copied from committed files, not recomputed."""
+    import wandb
+    ref_sha = subprocess.run(["git", "rev-parse", a.ablation_ref], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    head_sha = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    common = dict(project=a.wandb_project, entity=a.wandb_entity, reinit="finish_previous")
+    prov = dict(source="exported from committed result files; no training or evaluation was rerun",
+                ablation_git_ref=a.ablation_ref, ablation_git_sha=ref_sha, export_git_sha=head_sha,
+                split="validation (test split not used)", dataset="QuickDraw 345 classes, 5000 train / 500 valid per class, seed 42")
+    urls = {}
+    for row in ablation:
+        run = wandb.init(**common, name=f"point3_{row['run']}", job_type="point3_ablation",
+                         group="point3_transformer_ablation", tags=["point3", "ablation", row["family"].replace("/", "-")],
+                         notes=f"Point3 (stroke-3) Transformer {row['layers']}L/{row['heads']}H/d{row['d_model']}, "
+                               f"10 epochs on Kaggle T4. Exported from {a.ablation_ref}.",
+                         config={**{k: row[k] for k in ("layers", "heads", "d_model", "ff_dim", "params", "epochs", "gpu")}, **prov})
+        for h in (h for h in history if h["run"] == row["run"]):
+            run.log({k: v for k, v in h.items() if k != "run"}, step=h["epoch"])
+        run.summary.update({k: row[k] for k in ("valid_top1", "valid_top5", "valid_loss", "train_top1",
+                                                "best_epoch", "train_hours", "peak_gpu_mem_gb")})
+        urls[run.name] = run.url
         run.finish()
 
+    run = wandb.init(**common, name="retrieval_point3_L6_H4_D128", job_type="retrieval_eval", group="retrieval",
+                     tags=["point3", "retrieval"], notes=m["protocol"],
+                     config={**m["model"]["config"], "checkpoint_sha256": m["model"]["checkpoint_sha256"],
+                             "database_size": m["database_size"], "database_split": m["database_split"], **prov})
+    for row in rows:
+        tag = {"valid half B (reported)": "halfB", "valid half A (tuning)": "halfA", "valid full": "full"}[row["split"]]
+        run.summary.update({f"{tag}/{k}": v for k, v in row.items() if isinstance(v, (int, float))})
+    lat = ver["latency_round_trip_ms"]
+    run.summary.update({"latency/query_k5_p50_ms": lat["/query k=5 with strokes"]["p50"],
+                        "latency/query_k5_p95_ms": lat["/query k=5 with strokes"]["p95"],
+                        "latency/predict_p50_ms": lat["/predict"]["p50"]})
+    run.log({"retrieval_table": wandb.Table(columns=list(rows[0]), data=[list(r.values()) for r in rows])})
+    urls[run.name] = run.url
+    run.finish()
+
+    run = wandb.init(**common, name="point3_report_summary", job_type="report_summary", group="summary",
+                     tags=["point3", "summary"], config=prov,
+                     notes="Tables for the final report plus the exact source files as an artifact.")
+    run.log({"point3_ablation_table": wandb.Table(columns=list(ablation[0]), data=[list(r.values()) for r in ablation]),
+             "retrieval_table": wandb.Table(columns=list(rows[0]), data=[list(r.values()) for r in rows])})
+    art = wandb.Artifact("point3_report_results", type="results",
+                         description="Point3 ablation + retrieval results (validation only), exported from git",
+                         metadata=prov)
+    for f in sorted(out.glob("*")):
+        art.add_file(str(f))
+    for f in ["metrics.json", "grid.json", "prediction_settings.json", "http_latency.json",
+              "real_backend_verification.json", "database_meta.json"]:
+        if (RETRIEVAL_DIR / f).exists():
+            art.add_file(str(RETRIEVAL_DIR / f), name=f"retrieval_L6_H4_D128/{f}")
+    run.log_artifact(art)
+    urls[run.name] = run.url
+    run.finish()
+    (out / "wandb_runs.json").write_text(json.dumps(urls, indent=2) + "\n")
+    print(json.dumps(urls, indent=2))
 
 if __name__ == "__main__":
     main()

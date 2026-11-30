@@ -1,0 +1,11 @@
+{
+  "point3_L2_H4_D128": "https://wandb.ai/yilincu2-carnegie-mellon-university/vector-sketch-classification/runs/et15din2",
+  "point3_L4_H4_D128": "https://wandb.ai/yilincu2-carnegie-mellon-university/vector-sketch-classification/runs/cdx41418",
+  "point3_L6_H4_D128": "https://wandb.ai/yilincu2-carnegie-mellon-university/vector-sketch-classification/runs/hrjkq8np",
+  "point3_L4_H2_D128": "https://wandb.ai/yilincu2-carnegie-mellon-university/vector-sketch-classification/runs/sssv265d",
+  "point3_L4_H8_D128": "https://wandb.ai/yilincu2-carnegie-mellon-university/vector-sketch-classification/runs/bepsch4d",
+  "point3_width_extra_L4_H4_D64": "https://wandb.ai/yilincu2-carnegie-mellon-university/vector-sketch-classification/runs/0x0rewd1",
+  "point3_width_extra_L4_H4_D192": "https://wandb.ai/yilincu2-carnegie-mellon-university/vector-sketch-classification/runs/fudnu654",
+  "retrieval_point3_L6_H4_D128": "https://wandb.ai/yilincu2-carnegie-mellon-university/vector-sketch-classification/runs/nwlkplgn",
+  "point3_report_summary": "https://wandb.ai/yilincu2-carnegie-mellon-university/vector-sketch-classification/runs/yevgv934"
+}

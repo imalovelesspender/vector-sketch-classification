@@ -129,5 +129,10 @@ python scripts/export_report_results.py --out docs/report_results \
     --wandb-project vector-sketch-classification --wandb-entity <team-entity>
 ```
 
+Each run records the git ref/SHA it was exported from and states that nothing was retrained. A
+`point3_report_summary` run holds both tables and a versioned artifact `point3_report_results` with the CSVs and the
+original retrieval JSON files. Run URLs are written to `docs/report_results/wandb_runs.json`.
+Uploaded on 30 Nov 2026 to `yilincu2-carnegie-mellon-university/vector-sketch-classification` (9 runs).
+
 Use the project name and entity the team agreed on (Sihui's notebook logs to project `vector-sketch-classification`).
 Running it twice creates duplicate runs; delete the older ones in the W&B UI if that happens.
