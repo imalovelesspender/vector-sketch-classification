@@ -104,3 +104,30 @@ as they are. What is needed:
 * confirmation of the coordinate scale, max length and train subset ("full-scale" may mean more than 5,000 sketches per
   class; the index should use the same train split the model was trained on);
 * then steps 3–5 above.
+
+## 5. Exporting Mae's experiment results (report and W&B), no retraining
+
+`scripts/export_report_results.py` reads only committed result files: the Point3 ablation runs on
+`origin/mae/transformer-depth-heads` (`docs/experiments/transformer_depth_heads_345/runs/*`) and the Point3 retrieval
+evaluation in `docs/experiments/retrieval_L6_H4_D128/`. All numbers are validation numbers; the test split was not used.
+
+```bash
+git fetch origin mae/transformer-depth-heads
+python scripts/export_report_results.py --out docs/report_results      # CSV + JSON only, nothing uploaded
+```
+
+Outputs: `point3_ablation.csv` (one row per run: layers, heads, width, params, best valid top-1/top-5, train hours),
+`point3_ablation_history.csv` (per-epoch curves), `retrieval_point3.csv` (P@K, hit@K, mAP@100, classifier/kNN/fused
+top-1 on validation halves A, B and full) and `summary.json`.
+
+To upload the same results to the team's W&B project (7 ablation runs with per-epoch curves, group
+`point3_transformer_ablation`, plus one `retrieval_eval` run):
+
+```bash
+pip install wandb && wandb login          # your own API key; never commit it
+python scripts/export_report_results.py --out docs/report_results \
+    --wandb-project vector-sketch-classification --wandb-entity <team-entity>
+```
+
+Use the project name and entity the team agreed on (Sihui's notebook logs to project `vector-sketch-classification`).
+Running it twice creates duplicate runs; delete the older ones in the W&B UI if that happens.

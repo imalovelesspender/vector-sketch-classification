@@ -1,5 +1,7 @@
 # Sketch retrieval backend (FastAPI)
 
+> Geometry5 fallback demo, verified results, model switching and report/W&B export: see `docs/GEOMETRY5_DEMO_RUNBOOK.md`.
+
 Owner: Mae Cui. Branch `mae/retrieval-backend`. Frontend integration: Anson Wang.
 
 A drawing goes in. The backend returns:
