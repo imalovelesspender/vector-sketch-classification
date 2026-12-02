@@ -302,3 +302,65 @@ class Geometry5BackendTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CenteredXYBackendTest(unittest.TestCase):
+    """Sihui's stroke3_centered_xy_v1 Transformer (her notebook code, tiny random-init weights)."""
+
+    @classmethod
+    def setUpClass(cls):
+        from src.retrieval.data import COORDINATE_SCALE
+        cls.tmp = tempfile.TemporaryDirectory()
+        root = Path(cls.tmp.name)
+        cls.cache = root / "g5cache"
+        write_geometry5_cache(cls.cache, {"train": 15, "valid": 4}, np.random.default_rng(2))
+        ns = M._centered_namespace()
+        cfg = dict(layers=1, dim=32, heads=2, ff_dim=64, ff_layers=2, dropout=0.1, attention_dropout=0.0,
+                   max_length=250, representation="stroke3_centered_xy_v1", input_dim=5,
+                   coordinate_scale=COORDINATE_SCALE)
+        torch.manual_seed(0)
+        net = ns["SketchClassifier"](len(CATS), **{k: cfg[k] for k in M.TRANSFORMER_KEYS})
+        cls.ns, cls.cfg, cls.state = ns, cfg, net.state_dict()
+        cls.ckpt = root / "tiny_centered_random_init.pt"
+        torch.save(dict(model_state=cls.state, config=cfg, epoch=0, best_acc=0.0), cls.ckpt)
+        cls.model = M.load_model(cls.ckpt, device="cpu")
+        cls.db_dir = root / "db"
+        build_database(cls.model, cls.cache, cls.db_dir, verify=False)
+        cls.service = RetrievalService(str(cls.ckpt), str(cls.db_dir), device="cpu",
+                                       settings=PredictionSettings(knn_k=5, knn_temperature=0.05, fusion_alpha=0.5))
+
+    @classmethod
+    def tearDownClass(cls):
+        from src.api import app as api_module
+        api_module.SERVICE = None
+        cls.tmp.cleanup()
+
+    def test_inferred_and_live_input_equals_notebook_features(self):
+        self.assertEqual(self.model.architecture, "stroke3_centered_xy_transformer")
+        x5, lengths, _ = self.service.split.batch(np.arange(0, 60, 7))
+        x3 = x5[:, :, :3].contiguous()
+        # her add_centered_coordinates on the 3 columns reproduces the cached 5 columns (Anson's geometry5)
+        torch.testing.assert_close(self.ns["add_centered_coordinates"](x3, lengths, self.cfg["coordinate_scale"]),
+                                   x5, atol=1e-5, rtol=1e-5)
+        torch.testing.assert_close(self.model.embed(x3, lengths), self.model.embed(x5, lengths), atol=1e-5, rtol=1e-5)
+
+    def test_unsupported_config_is_rejected(self):
+        for bad in ({"ff_layers": 3}, {"attention_dropout": 0.1}, {"coordinate_scale": 0.2}):
+            path = Path(self.tmp.name) / "bad.pt"
+            torch.save(dict(model_state=self.state, config={**self.cfg, **bad}), path)
+            with self.assertRaises(ValueError):
+                M.load_model(path, device="cpu")
+
+    def test_self_retrieval_through_api(self):
+        from fastapi.testclient import TestClient
+        from src.api.app import create_app
+        split = self.service.split
+        j = 31
+        s3 = np.asarray(split.points[split.offsets[j]:split.offsets[j + 1], :3])
+        client = TestClient(create_app(config={}, service=self.service))
+        r = client.post("/query", json={"format": "stroke3", "strokes": s3.tolist(), "k": 5, "include_strokes": True})
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(r.json()["results"][0]["id"], self.service.db.ids[j])
+        c = client.post("/classify", json={"format": "stroke3", "points": s3.tolist(), "length": len(s3), "top_k": 5})
+        self.assertEqual(c.status_code, 200)
+        self.assertEqual(len(c.json()["neighbors"]), 5)

@@ -1,0 +1,10 @@
+{
+  "knn_k": 5,
+  "knn_temperature": 0.05,
+  "fusion_alpha": 0.1,
+  "default_method": "fused",
+  "knn_k_vote_only": 20,
+  "knn_temperature_vote_only": 0.05,
+  "chosen_on": "valid half A",
+  "checkpoint_sha256": "7358532fa8efd019973efa4055328061d2bce0e6d10d2164c05ea69980382680"
+}

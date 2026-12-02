@@ -1,0 +1,236 @@
+{
+  "split": "valid",
+  "queries": 172500,
+  "database_size": 1725000,
+  "database_split": "train",
+  "model": {
+    "architecture": "stroke3_centered_xy_transformer",
+    "checkpoint": "~/Desktop/epoch 11.pt",
+    "checkpoint_sha256": "7358532fa8efd019973efa4055328061d2bce0e6d10d2164c05ea69980382680",
+    "config": {
+      "layers": 8,
+      "dim": 256,
+      "heads": 4,
+      "ff_dim": 512,
+      "ff_layers": 2,
+      "dropout": 0.1,
+      "attention_dropout": 0.0,
+      "epochs": 15,
+      "batch_size": 128,
+      "lr": 0.0003,
+      "weight_decay": 0.01,
+      "warmup_fraction": 0.05,
+      "grad_clip": 1.0,
+      "seed": 42,
+      "max_length": 250,
+      "representation": "stroke3_centered_xy_v1",
+      "input_dim": 5,
+      "optimizer": "adamw",
+      "coordinate_scale": 0.12035210854952101,
+      "train_per_class": 70000,
+      "train_samples": 24150000,
+      "valid_samples": 172500,
+      "data_study": "nested train expansion; original validation/test fixed"
+    },
+    "embedding_dim": 256,
+    "num_classes": 345,
+    "max_length": 250,
+    "device": "cpu",
+    "epoch": 11,
+    "best_acc": 0.8680927536231884,
+    "coordinate_scale": 0.12035210854952101,
+    "train_per_class": 70000
+  },
+  "protocol": "kNN/fusion settings chosen on validation half A (per-class random half, seed 0); half B is the reported number. Checkpoint epoch was selected on full validation accuracy.",
+  "half_B_reported": {
+    "n": 86250,
+    "classifier": {
+      "top1": 86.78,
+      "top5": 97.73
+    },
+    "knn": {
+      "top1": 84.69,
+      "top5": 95.67,
+      "k": 20,
+      "temperature": 0.05
+    },
+    "fused": {
+      "top1": 86.79,
+      "top5": 97.71,
+      "k": 5,
+      "temperature": 0.05,
+      "alpha": 0.1
+    },
+    "retrieval": {
+      "P@1": 80.77,
+      "P@5": 80.0,
+      "P@10": 79.43,
+      "P@20": 78.78,
+      "P@50": 77.75,
+      "P@100": 76.77,
+      "hit@1": 80.77,
+      "hit@5": 92.45,
+      "hit@10": 94.63,
+      "mAP@100": 79.04
+    }
+  },
+  "half_A_tuning": {
+    "n": 86250,
+    "classifier": {
+      "top1": 86.82,
+      "top5": 97.69
+    },
+    "knn": {
+      "top1": 84.65,
+      "top5": 95.73,
+      "k": 20,
+      "temperature": 0.05
+    },
+    "fused": {
+      "top1": 86.91,
+      "top5": 97.67,
+      "k": 5,
+      "temperature": 0.05,
+      "alpha": 0.1
+    },
+    "retrieval": {
+      "P@1": 80.84,
+      "P@5": 79.97,
+      "P@10": 79.39,
+      "P@20": 78.75,
+      "P@50": 77.72,
+      "P@100": 76.75,
+      "hit@1": 80.84,
+      "hit@5": 92.45,
+      "hit@10": 94.59,
+      "mAP@100": 79.01
+    }
+  },
+  "full_split": {
+    "n": 172500,
+    "classifier": {
+      "top1": 86.8,
+      "top5": 97.71
+    },
+    "knn": {
+      "top1": 84.67,
+      "top5": 95.7,
+      "k": 20,
+      "temperature": 0.05
+    },
+    "fused": {
+      "top1": 86.85,
+      "top5": 97.69,
+      "k": 5,
+      "temperature": 0.05,
+      "alpha": 0.1
+    },
+    "retrieval": {
+      "P@1": 80.81,
+      "P@5": 79.98,
+      "P@10": 79.41,
+      "P@20": 78.77,
+      "P@50": 77.74,
+      "P@100": 76.76,
+      "hit@1": 80.81,
+      "hit@5": 92.45,
+      "hit@10": 94.61,
+      "mAP@100": 79.03
+    }
+  },
+  "selected": {
+    "knn": {
+      "k": 20,
+      "temperature": 0.05,
+      "alpha": 1.0,
+      "acc_A": 0.8464695652173913,
+      "acc_B": 0.8468753623188405
+    },
+    "fused": {
+      "k": 5,
+      "temperature": 0.05,
+      "alpha": 0.1,
+      "acc_A": 0.8690666666666667,
+      "acc_B": 0.8679420289855072
+    }
+  },
+  "default_knn_k10_t005": {
+    "acc_B": 84.51
+  },
+  "canvas_path_check": {
+    "n": 6900,
+    "note": "half-B validation sketches rendered to 400-px polylines and re-preprocessed",
+    "classifier_top1_cached_input": 87.09,
+    "classifier_top1_canvas_path": 85.7,
+    "agreement_with_cached": 96.48,
+    "median_len_cached": 47.0,
+    "median_len_canvas": 41.0
+  },
+  "latency_single_query": {
+    "model_device": "cpu",
+    "search_device": "mps",
+    "torch_threads": 6,
+    "preprocess_ms": {
+      "mean": 1.13,
+      "p50": 0.72,
+      "p95": 2.93,
+      "n": 500
+    },
+    "embed_ms": {
+      "mean": 20.5,
+      "p50": 12.62,
+      "p95": 48.51,
+      "n": 500
+    },
+    "predict_ms": {
+      "mean": 19.27,
+      "p50": 14.99,
+      "p95": 30.15,
+      "n": 500
+    },
+    "retrieve_top5_ms": {
+      "mean": 19.12,
+      "p50": 15.65,
+      "p95": 30.22,
+      "n": 500
+    },
+    "total_ms": {
+      "mean": 60.03,
+      "p50": 43.71,
+      "p95": 125.64,
+      "n": 500
+    }
+  },
+  "latency_single_query_cpu_search": {
+    "preprocess_ms": {
+      "mean": 0.69,
+      "p50": 0.62,
+      "p95": 1.26,
+      "n": 200
+    },
+    "embed_ms": {
+      "mean": 8.56,
+      "p50": 8.35,
+      "p95": 12.16,
+      "n": 200
+    },
+    "predict_ms": {
+      "mean": 40.31,
+      "p50": 39.14,
+      "p95": 48.55,
+      "n": 200
+    },
+    "retrieve_top5_ms": {
+      "mean": 41.95,
+      "p50": 40.93,
+      "p95": 49.65,
+      "n": 200
+    },
+    "total_ms": {
+      "mean": 91.51,
+      "p50": 89.05,
+      "p95": 109.31,
+      "n": 200
+    }
+  }
+}

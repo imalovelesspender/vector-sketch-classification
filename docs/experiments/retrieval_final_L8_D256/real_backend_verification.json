@@ -1,0 +1,263 @@
+{
+  "served": {
+    "health": {
+      "status": "ok",
+      "api_version": "1.0",
+      "database_size": 1725000,
+      "model": "stroke3_centered_xy_transformer"
+    },
+    "checkpoint_sha256": "7358532fa8efd019973efa4055328061d2bce0e6d10d2164c05ea69980382680",
+    "architecture": "stroke3_centered_xy_transformer",
+    "config": {
+      "layers": 8,
+      "dim": 256,
+      "heads": 4,
+      "ff_dim": 512,
+      "ff_layers": 2,
+      "dropout": 0.1,
+      "attention_dropout": 0.0,
+      "epochs": 15,
+      "batch_size": 128,
+      "lr": 0.0003,
+      "weight_decay": 0.01,
+      "warmup_fraction": 0.05,
+      "grad_clip": 1.0,
+      "seed": 42,
+      "max_length": 250,
+      "representation": "stroke3_centered_xy_v1",
+      "input_dim": 5,
+      "optimizer": "adamw",
+      "coordinate_scale": 0.12035210854952101,
+      "train_per_class": 70000,
+      "train_samples": 24150000,
+      "valid_samples": 172500,
+      "data_study": "nested train expansion; original validation/test fixed"
+    },
+    "database_size": 1725000,
+    "database_split": "train",
+    "settings": {
+      "knn_k": 10,
+      "knn_temperature": 0.05,
+      "fusion_alpha": 0.5,
+      "default_method": "classifier"
+    }
+  },
+  "self_retrieval_train": {
+    "n": 100,
+    "rank1_is_itself": 100,
+    "min_similarity": 1.0,
+    "exclude_ids_removes_it": 100
+  },
+  "validation_queries": {
+    "n": 1035,
+    "per_class": 3,
+    "drawn_at_px": 600.0,
+    "endpoint": "/query (format=points)",
+    "precision_at_5": 78.8,
+    "top1_accuracy": {
+      "classifier": 85.89,
+      "knn": 83.09,
+      "fused": 84.44,
+      "served_label": 85.89
+    },
+    "examples": [
+      {
+        "query_id": "The Eiffel Tower/full/valid/317",
+        "truth": "The Eiffel Tower",
+        "predicted": "The Eiffel Tower",
+        "top5": [
+          [
+            "The Eiffel Tower/full/train/52498",
+            "The Eiffel Tower",
+            0.962701
+          ],
+          [
+            "The Eiffel Tower/full/train/94348",
+            "The Eiffel Tower",
+            0.962366
+          ],
+          [
+            "The Eiffel Tower/full/train/40532",
+            "The Eiffel Tower",
+            0.952657
+          ],
+          [
+            "The Eiffel Tower/full/train/71660",
+            "The Eiffel Tower",
+            0.950663
+          ],
+          [
+            "The Eiffel Tower/full/train/100757",
+            "The Eiffel Tower",
+            0.949961
+          ]
+        ]
+      },
+      {
+        "query_id": "The Eiffel Tower/full/valid/2321",
+        "truth": "The Eiffel Tower",
+        "predicted": "The Eiffel Tower",
+        "top5": [
+          [
+            "The Eiffel Tower/full/train/109540",
+            "The Eiffel Tower",
+            0.872664
+          ],
+          [
+            "The Eiffel Tower/full/train/81007",
+            "The Eiffel Tower",
+            0.871132
+          ],
+          [
+            "The Eiffel Tower/full/train/47102",
+            "The Eiffel Tower",
+            0.865349
+          ],
+          [
+            "The Eiffel Tower/full/train/94923",
+            "The Eiffel Tower",
+            0.858566
+          ],
+          [
+            "The Eiffel Tower/full/train/79824",
+            "The Eiffel Tower",
+            0.855505
+          ]
+        ]
+      },
+      {
+        "query_id": "The Eiffel Tower/full/valid/1200",
+        "truth": "The Eiffel Tower",
+        "predicted": "The Eiffel Tower",
+        "top5": [
+          [
+            "The Eiffel Tower/full/train/29306",
+            "The Eiffel Tower",
+            0.797587
+          ],
+          [
+            "The Eiffel Tower/full/train/63561",
+            "The Eiffel Tower",
+            0.786429
+          ],
+          [
+            "pliers/full/train/750",
+            "pliers",
+            0.782159
+          ],
+          [
+            "The Eiffel Tower/full/train/86917",
+            "The Eiffel Tower",
+            0.77551
+          ],
+          [
+            "The Eiffel Tower/full/train/28948",
+            "The Eiffel Tower",
+            0.775432
+          ]
+        ]
+      },
+      {
+        "query_id": "The Great Wall of China/full/valid/1804",
+        "truth": "The Great Wall of China",
+        "predicted": "The Great Wall of China",
+        "top5": [
+          [
+            "The Great Wall of China/full/train/42446",
+            "The Great Wall of China",
+            0.690115
+          ],
+          [
+            "The Great Wall of China/full/train/167614",
+            "The Great Wall of China",
+            0.688163
+          ],
+          [
+            "The Great Wall of China/full/train/165818",
+            "The Great Wall of China",
+            0.649197
+          ],
+          [
+            "spreadsheet/full/train/11274",
+            "spreadsheet",
+            0.646639
+          ],
+          [
+            "spreadsheet/full/train/140759",
+            "spreadsheet",
+            0.642597
+          ]
+        ]
+      },
+      {
+        "query_id": "The Great Wall of China/full/valid/1251",
+        "truth": "The Great Wall of China",
+        "predicted": "river",
+        "top5": [
+          [
+            "river/full/train/89344",
+            "river",
+            0.957369
+          ],
+          [
+            "ocean/full/train/13907",
+            "ocean",
+            0.947978
+          ],
+          [
+            "river/full/train/19068",
+            "river",
+            0.923871
+          ],
+          [
+            "river/full/train/75350",
+            "river",
+            0.906212
+          ],
+          [
+            "river/full/train/57610",
+            "river",
+            0.905878
+          ]
+        ]
+      }
+    ]
+  },
+  "anson_frontend_path": {
+    "n": 1035,
+    "preprocess": "origin/retrieval-frontend frontend/preprocess.py (box 255, RDP 2, rounding)",
+    "endpoint": "/classify",
+    "top1_accuracy": 84.25,
+    "precision_at_5": 77.16,
+    "same_label_as_points_path": 96.33,
+    "median_length": 37.0,
+    "latency_ms": {
+      "p50": 29.77,
+      "p95": 42.99,
+      "mean": 33.12,
+      "n": 1035
+    }
+  },
+  "latency_round_trip_ms": {
+    "/query k=5 with strokes": {
+      "p50": 31.51,
+      "p95": 55.16,
+      "mean": 35.22,
+      "n": 1025
+    },
+    "/predict": {
+      "p50": 28.91,
+      "p95": 37.46,
+      "mean": 30.36,
+      "n": 1025
+    },
+    "/retrieve stroke3 k=5": {
+      "p50": 51.09,
+      "p95": 131.3,
+      "mean": 58.56,
+      "n": 90
+    }
+  },
+  "failures": [],
+  "passed": true
+}

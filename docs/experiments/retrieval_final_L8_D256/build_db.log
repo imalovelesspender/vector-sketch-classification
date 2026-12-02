@@ -1,0 +1,15 @@
+model stroke3_centered_xy_transformer {'layers': 8, 'dim': 256, 'heads': 4, 'ff_dim': 512, 'ff_layers': 2, 'dropout': 0.1, 'attention_dropout': 0.0, 'epochs': 15, 'batch_size': 128, 'lr': 0.0003, 'weight_decay': 0.01, 'warmup_fraction': 0.05, 'grad_clip': 1.0, 'seed': 42, 'max_length': 250, 'representation': 'stroke3_centered_xy_v1', 'input_dim': 5, 'optimizer': 'adamw', 'coordinate_scale': 0.12035210854952101, 'train_per_class': 70000, 'train_samples': 24150000, 'valid_samples': 172500, 'data_study': 'nested train expansion; original validation/test fixed'} on mps; indexing 1,725,000 train sketches
+  embedded 128,000/1,725,000 (540/s)
+  embedded 256,000/1,725,000 (445/s)
+  embedded 384,000/1,725,000 (491/s)
+  embedded 512,000/1,725,000 (537/s)
+  embedded 640,000/1,725,000 (590/s)
+  embedded 768,000/1,725,000 (661/s)
+  embedded 896,000/1,725,000 (719/s)
+  embedded 1,024,000/1,725,000 (765/s)
+  embedded 1,152,000/1,725,000 (799/s)
+  embedded 1,280,000/1,725,000 (823/s)
+  embedded 1,408,000/1,725,000 (828/s)
+  embedded 1,536,000/1,725,000 (821/s)
+  embedded 1,664,000/1,725,000 (804/s)
+done: 1,725,000 x 256 in 2293s (752 sketches/s) -> results/retrieval/db_final_L8_D256

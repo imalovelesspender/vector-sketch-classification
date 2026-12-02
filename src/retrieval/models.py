@@ -103,10 +103,69 @@ def build_geometry5_transformer(ckpt: dict) -> nn.Module:
     return model
 
 
+# Sihui's "Transformer 5-features" notebook (origin/transformer-baseline, unchanged copy in notebooks/):
+# cell 8 defines add_centered_coordinates (stroke-3 -> [dx, dy, pen, centered_x, centered_y]),
+# cell 10 defines AttentionBlock / StrokeTransformer(Linear(5, dim)) / SketchClassifier.
+CENTERED_NOTEBOOK = REPO / "notebooks/Transformer 5-features.ipynb"
+CENTERED_CELLS = {8: ("ae9c4da795d7a3c833e1892487574d7153131b2f34b76ea74c9765e37a34b989", "class CachedSplit"),
+                  10: ("3653343f1e5d7f3a037a5e356c9940186a0cb846f9e8eac425f984156c4bf368", "MODEL_CFG = ")}
+_CENTERED_NS: dict | None = None
+
+
+def _centered_namespace() -> dict:
+    nb = json.loads(CENTERED_NOTEBOOK.read_text(encoding="utf-8"))
+    ns = {"__name__": "sihui_stroke3_centered_xy", "torch": torch, "nn": nn, "F": F, "math": math}
+    for idx, (sha, stop) in CENTERED_CELLS.items():
+        src = "".join(nb["cells"][idx]["source"])
+        got = hashlib.sha256(src.encode()).hexdigest()
+        if got != sha:
+            raise RuntimeError(f"{CENTERED_NOTEBOOK.name} cell {idx} hash mismatch: {got}")
+        exec(compile(src[:src.index(stop)], f"{CENTERED_NOTEBOOK.name}#cell{idx}", "exec"), ns)
+    return ns
+
+
+def build_stroke3_centered_xy_transformer(ckpt: dict) -> nn.Module:
+    """Sihui's full-scale Transformer (representation 'stroke3_centered_xy_v1', 5 input features).
+
+    Every architectural value comes from the checkpoint config; values her pushed model code cannot
+    express are rejected instead of guessed (ff_layers != 2, attention_dropout != 0, input_dim != 5).
+    """
+    global _CENTERED_NS
+    from .data import COORDINATE_SCALE
+
+    if _CENTERED_NS is None:
+        _CENTERED_NS = _centered_namespace()
+    cfg = ckpt["config"]
+    if cfg.get("representation") != "stroke3_centered_xy_v1" or int(cfg.get("input_dim", 0)) != 5:
+        raise ValueError("expected representation stroke3_centered_xy_v1 with input_dim 5")
+    if int(cfg.get("ff_layers", 2)) != 2 or float(cfg.get("attention_dropout", 0.0)) != 0.0:
+        raise ValueError("checkpoint needs a feed-forward/attention variant the notebook code does not define")
+    scale = float(cfg["coordinate_scale"])
+    if not math.isclose(scale, COORDINATE_SCALE, rel_tol=1e-12, abs_tol=0):
+        raise ValueError(f"checkpoint coordinate scale {scale} differs from the cache scale {COORDINATE_SCALE}")
+    num_classes = ckpt["model_state"]["head.weight"].shape[0]
+    model = _CENTERED_NS["SketchClassifier"](num_classes, **{k: cfg[k] for k in TRANSFORMER_KEYS})
+    expected_positions = model.encoder.positions.clone()
+    model.load_state_dict(ckpt["model_state"], strict=True)
+    if not torch.allclose(model.encoder.positions, expected_positions, atol=1e-4):  # max diff seen: 1.5e-5 (float32 sin/cos)
+        raise ValueError("checkpoint positional encoding differs from the notebook's sinusoidal table")
+    add_centered = _CENTERED_NS["add_centered_coordinates"]
+
+    class CenteredXYClassifier(type(model)):
+        def embed(self, strokes, lengths):
+            if strokes.shape[-1] == 3:  # live queries and stroke-3 caches
+                strokes = add_centered(strokes, lengths, scale)
+            return super().embed(strokes, lengths)
+
+    model.__class__ = CenteredXYClassifier
+    return model
+
+
 # name -> builder(checkpoint_dict) -> nn.Module with .embed(strokes, lengths) and .head
 BUILDERS: dict[str, Callable[[dict], nn.Module]] = {
     "stroke3_transformer": build_stroke3_transformer,
     "geometry5_transformer": build_geometry5_transformer,
+    "stroke3_centered_xy_transformer": build_stroke3_centered_xy_transformer,
 }
 
 
@@ -119,7 +178,11 @@ def infer_architecture(ckpt: dict) -> str:
         if projection is not None and projection.ndim == 2 and projection.shape[1] == 5:
             return "geometry5_transformer"
     if all(k in cfg for k in TRANSFORMER_KEYS) and "encoder.cls" in ckpt.get("model_state", {}):
-        return "stroke3_transformer"
+        width = ckpt["model_state"]["encoder.input.weight"].shape[1]
+        if cfg.get("representation") == "stroke3_centered_xy_v1" and width == 5:
+            return "stroke3_centered_xy_transformer"
+        if width == 3:
+            return "stroke3_transformer"
     raise ValueError("Cannot infer architecture; pass architecture= explicitly.")
 
 
@@ -179,6 +242,9 @@ def load_model(checkpoint: str | Path, architecture: str | None = None, device: 
     cfg = dict(ckpt.get("config", {}))
     emb_dim = int(module.head.in_features)
     extra = {k: ckpt[k] for k in ("epoch", "best_acc") if k in ckpt}
+    if arch == "stroke3_centered_xy_transformer":
+        extra["coordinate_scale"] = float(cfg["coordinate_scale"])
+        extra["train_per_class"] = cfg.get("train_per_class")
     if arch == "geometry5_transformer":
         extra["coordinate_scale"] = float(ckpt["coordinate_scale"])
         if "valid" in ckpt:

@@ -1,0 +1,24 @@
+{
+ "train": 1725000,
+ "valid": 172500,
+ "id_overlap": 0,
+ "id_split_field": {
+  "train": {
+   "train": 1725000
+  },
+  "valid": {
+   "valid": 172500
+  }
+ },
+ "valid_exact_duplicate_of_a_train_db_sketch": 1,
+ "same_label": 1,
+ "examples": [
+  [
+   "violin/full/valid/1895",
+   [
+    "violin/full/train/149071"
+   ]
+  ]
+ ],
+ "train_internal_duplicates": 6
+}

@@ -103,6 +103,7 @@ def main():
     ap.add_argument("--search-device", default="auto")
     ap.add_argument("--chunk", type=int, default=128)
     ap.add_argument("--latency-queries", type=int, default=520)
+    ap.add_argument("--embed-batch", type=int, default=512, help="batch size for bulk query embedding")
     ap.add_argument("--embed-device", default=None, help="device for bulk query embedding (default: --device)")
     ap.add_argument("--settings", default=None,
                     help="test only: prediction_settings.json chosen on validation (no tuning on test)")
@@ -134,7 +135,7 @@ def main():
     else:
         t0 = time.perf_counter()
         emb_model = load_model(args.checkpoint, device=args.embed_device) if args.embed_device else model
-        emb = embed_split(emb_model, split, np.arange(len(split)), 512, log_every=100)
+        emb = embed_split(emb_model, split, np.arange(len(split)), args.embed_batch, log_every=100)
         print(f"embedded {len(emb):,} queries in {time.perf_counter() - t0:.0f}s", flush=True)
         np.save(emb_path, emb)
     logits = model.classify_from_embedding(torch.from_numpy(emb)).cpu().numpy()
