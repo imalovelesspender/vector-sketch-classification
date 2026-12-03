@@ -8,5 +8,6 @@
   "point3_width_extra_L4_H4_D192": "https://wandb.ai/yilincu2-carnegie-mellon-university/vector-sketch-classification/runs/fudnu654",
   "retrieval_point3_L6_H4_D128": "https://wandb.ai/yilincu2-carnegie-mellon-university/vector-sketch-classification/runs/nwlkplgn",
   "point3_report_summary": "https://wandb.ai/yilincu2-carnegie-mellon-university/vector-sketch-classification/runs/yevgv934",
-  "retrieval_final_L8_D256": "https://wandb.ai/yilincu2-carnegie-mellon-university/vector-sketch-classification/runs/4cmpqtyn"
+  "retrieval_final_L8_D256": "https://wandb.ai/yilincu2-carnegie-mellon-university/vector-sketch-classification/runs/4cmpqtyn",
+  "retrieval_point3_vs_final": "https://wandb.ai/yilincu2-carnegie-mellon-university/vector-sketch-classification/runs/ufdlx69w"
 }
