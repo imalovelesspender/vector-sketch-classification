@@ -62,56 +62,106 @@ so these are validation numbers, not a held-out test estimate.
 machine), so the final p95 and the embedding time are upper bounds. Full-split and half-A numbers are within 0.15
 points of half B (`metrics.json`).
 
-Fusion: with the stronger classifier, the fused score adds only +0.01 points on half B (α = 0.1 chosen on half A);
-the demo shows the classifier prediction.
+### Label prediction: tuning on half A only, decision
 
-## 5. Draft for the final report
+The 330-setting grid (k ∈ {1, 5, 10, 20, 50, 100} × temperature ∈ {none, 0.01, 0.02, 0.05, 0.1} × α ∈ {0, 0.1, …, 1})
+was rerun for the new encoder; every choice below uses `acc_A` only (`grid.json`, `prediction_settings.json`:
+`"chosen_on": "valid half A"`, checkpoint SHA recorded). Half B was not used for any choice.
 
-### 5.4 Sketch retrieval and live demo (draft)
+| Label method | chosen on half A | half A top-1 | **half B top-1** |
+|---|---|---|---|
+| Classifier (α = 0) | — | 86.82 | **86.78** |
+| kNN vote (α = 1) | k = 20, T = 0.05 | 84.65 | 84.69 |
+| Fused, tuned | k = 5, T = 0.05, α = 0.1 | 86.91 | 86.79 |
+| Fused, untuned server default (k = 10, T = 0.05, α = 0.5) | not tuned | 86.46 | 86.37 |
 
-We reuse the classifier's encoder as a sketch embedding: the 256-dimensional LayerNorm(CLS) vector taken before the
-classification head, L2-normalised. All 1,725,000 training sketches of our 345-class subset (5,000 per class) are
-embedded once (38 min on an Apple M1 Pro GPU) and searched exactly by cosine similarity. A query returns the five most
-similar training sketches and a label; the label can come from the classifier, from a similarity-weighted vote of the
-k nearest neighbours, or from a fusion of the two, with k, temperature and fusion weight chosen on one half of the
-validation set and reported on the other half (86,250 queries). Validation sketches never appear in the index or in
-the model's training data.
+The earlier impression that fusion lowers accuracy came from the untuned server default (last row; also the 84.44 %
+in the first 1,035-drawing HTTP check). Tuned fusion is +0.01 points on half B (12 more correct out of 86,250), which is
+not a meaningful improvement. **The demo therefore predicts labels with the classifier alone** and keeps cosine kNN
+retrieval for the five neighbours; the kNN and fused scores are still returned by the API and reported here.
+Config: `configs/retrieval_backend.final.example.json` (tuned settings file, `default_method: classifier`).
 
-With the final Transformer, 80.0 % of the five retrieved sketches share the query's class (P@5), at least one of the five
-does for 92.5 % of queries (hit@5), and mAP@100 is 79.0 %. Compared with the 6-layer, 128-wide Point3 Transformer from
-our ablation, retrieval improves by 9.7 points P@5 and 11.1 points mAP@100, slightly more than classification accuracy
-(+8.2 points, 78.6 → 86.8 %). kNN voting reaches 84.7 %, below the classifier; fusing the two gives no meaningful gain
-(86.8 %), so the demo reports the classifier's prediction together with the retrieved neighbours. A FastAPI backend
-serves the model; the browser demo sends raw canvas strokes, which the backend simplifies and normalises exactly as in
-training (median round trip 31.5 ms on a laptop). Drawings made on the canvas are classified with 85.7 % accuracy versus 87.1 %
-for the same validation sketches taken from the preprocessed cache, a 96.5 % agreement.
+## 5. Final text for the report
 
-### Table 5 (draft)
+### 5.4 Sketch retrieval and live demo
 
-Table 5: Sketch-to-sketch retrieval and label prediction on the validation set (half B, 86,250 queries; index of
-1,725,000 training sketches; exact cosine search). Point3 is the 6-layer, 128-wide stroke-3 Transformer from our
-ablation; Final is the 8-layer, 256-wide full-scale Transformer with centred coordinates.
+We reuse the final classifier's encoder as a sketch embedding: the 256-dimensional LayerNorm(CLS) vector taken before
+the classification head, L2-normalised. All 1,725,000 training sketches of our 345-class subset (5,000 per class) are
+embedded once (38 min on an Apple M1 Pro GPU while another job shared it) and searched exactly by cosine similarity. A
+query returns the five most similar training sketches and a label. We compare three ways of predicting the label: the
+classifier's softmax, a similarity-weighted vote of the k nearest neighbours, and a weighted fusion of the two. Their
+hyperparameters (k, vote temperature, fusion weight) are chosen on one half of the validation set (86,250 sketches per
+half, split per class) and all numbers are reported on the other half. Validation sketches are not in the index and were
+not used to train the model; the index sketches belong to the model's training data, as they would in a deployed system.
 
-| Model | P@1 | P@5 | hit@5 | mAP@100 | Classifier | kNN | Fused | Latency p50 (ms) |
-|---|---|---|---|---|---|---|---|---|
-| Point3 (6L, d128) | 72.1 | 70.3 | 88.4 | 68.0 | 78.6 | 77.5 | 79.2 | 34.8 |
-| Final (8L, d256) | **80.8** | **80.0** | **92.5** | **79.0** | **86.8** | **84.7** | **86.8** | 43.7† |
+Table 5 compares this encoder with the 6-layer, 128-wide Point3 Transformer from our ablation, using the same index
+and protocol. With the final model, 80.0 % of the five retrieved sketches share the query's class (P@5), at least one of
+the five does for 92.5 % of queries (hit@5), and mAP@100 reaches 79.0 %. Retrieval improves more than classification:
++9.7 points P@5 and +11.1 points mAP@100, against +8.2 points top-1 accuracy (78.6 → 86.8 %). A larger, better-trained
+encoder therefore also produces a more class-consistent embedding space, not only a better decision boundary.
 
-† measured with another training job on the same GPU.
+For label prediction, kNN voting (84.7 %) stays below the classifier (86.8 %), and the best fusion chosen on the tuning
+half adds only 0.01 points on the reported half. With the Point3 encoder fusion gained 0.6 points (78.6 → 79.2 %); the
+stronger classifier leaves little that the neighbours can correct. The demo therefore shows the classifier's top-5
+categories with their probabilities next to the five retrieved sketches and their cosine similarities.
+
+A FastAPI backend serves the model and the index; Anson's browser demo sends raw canvas strokes, which the backend
+resizes, simplifies (RDP) and normalises exactly as in training before embedding. Over HTTP, 1,035 validation sketches
+redrawn as canvas strokes were classified with 85.9 % top-1 accuracy, with P@5 of 78.8 %, and a query took 31.5 ms (median)
+end to end on a laptop. On 6,900 validation sketches the canvas path reaches 85.7 % against 87.1 % for the cached input
+(96.5 % identical predictions); the gap comes from the canvas resampling and simplification.
+
+**Limitations.**
+(i) All retrieval numbers are on the validation split. The checkpoint's epoch was selected on the same split by its
+trainer, so they are slightly optimistic; the test split was not used for retrieval.
+(ii) Relevance is defined by class label only. A neighbour of the same class but a different style counts as correct,
+and a visually near-identical sketch of a confusable class (e.g. cat vs tiger) counts as wrong.
+(iii) The index holds 5,000 of the 70,000 training sketches per class (the subset used for Point3, for comparability).
+Exact search over 1.725M × 256 floats needs 1.8 GB and about 15 ms per query on a laptop GPU; a larger index would need
+approximate search.
+(iv) QuickDraw contains duplicate drawings: one validation sketch is byte-identical to an index sketch (1 of 172,500).
+(v) Latency for the final model was measured while another training job used the same GPU, so it is an upper bound;
+the first query after start-up takes about 1 s.
+(vi) The classifier is sensitive to drawing style that differs from QuickDraw, such as ruler-straight strokes: an
+idealised house drawn with perfectly straight lines was labelled "garden hose" (57 %) although all five retrieved
+neighbours were houses.
+
+### Table 5
+
+Table 5: Sketch-to-sketch retrieval and label prediction on validation half B (86,250 queries; index = 1,725,000
+training sketches; exact cosine search). kNN and fusion settings were chosen on validation half A. Point3: 6-layer,
+128-wide stroke-3 Transformer from our ablation. Final: 8-layer, 256-wide Transformer with centred coordinates,
+trained on 70,000 sketches per class.
+
+| Encoder | Dim | P@1 | P@5 | hit@5 | mAP@100 | Classifier | kNN | Fused | Latency p50 / p95 (ms) |
+|---|---|---|---|---|---|---|---|---|---|
+| Point3 (6L, d128) | 128 | 72.1 | 70.3 | 88.4 | 68.0 | 78.6 | 77.5 | 79.2 | 34.8 / 45.0 |
+| Final (8L, d256) | 256 | **80.8** | **80.0** | **92.5** | **79.0** | **86.8** | **84.7** | **86.8** | 43.7 / 125.6† |
+
+Classifier, kNN and Fused are top-1 accuracy (%). kNN: k = 20, T = 0.05 for both encoders. Fused: Point3 k = 10,
+T = 0.02, α = 0.3; Final k = 5, T = 0.05, α = 0.1. Latency: one query end to end (preprocessing, embedding, label
+prediction, top-5 search), model on CPU, search on an Apple M1 Pro GPU. † measured while another training job shared
+the GPU. The demo uses classifier labels.
 
 ## 6. Demo for the recording (slide 14)
 
 ```bash
 cd ~/"Desktop/11785 Intro to dl/785 project/vector-sketch-classification"
-scripts/start_demo.sh final        # full 1,725,000-sketch index; prints "Open: …" when ready (~30 s)
+scripts/start_demo.sh final        # epoch 11 + full 1,725,000-sketch index; warms up, then prints "Open: …" (~30 s)
 ```
 
-Open http://127.0.0.1:8787/?api=http://127.0.0.1:8000 (connects to the backend automatically; the header shows
-"API mode"). Ctrl-C stops both servers. Other modes: `final-demo` (100 per class index), `geometry5` (fallback).
-For a clean recording: close other tabs, zoom the browser so the drawing board and the five neighbours fit on one screen,
-draw one or two clear objects (e.g. a house, a cat face), and select **Find matches**. Stop the HW4 run first if
-possible, since it shares the GPU and slows the first query.
+Open **http://127.0.0.1:8787/?api=http://127.0.0.1:8000** (connects to the backend automatically; the header shows
+"API mode", the prediction panel is tagged "Classifier"). Ctrl-C stops both servers. Other modes: `final-demo`
+(100-per-class index), `geometry5` (fallback). Check what is served: `curl -s http://127.0.0.1:8000/info` shows
+`stroke3_centered_xy_transformer`, checkpoint SHA `7358532f…`, database size 1,725,000.
 
-End-to-end check on the full index (`real_backend_verification.json`): 1,035 validation drawings sent as canvas strokes
-to `/query`: classifier top-1 85.89 %, P@5 78.80 %; Anson's pygame preprocessing through `/classify`: top-1 84.25 %,
-same label as the web path for 96.33 %; 100/100 indexed sketches retrieve themselves at rank 1; no failures.
+Recording tips: draw freehand with the mouse or trackpad like a QuickDraw player (quick, slightly wobbly strokes) rather
+than perfectly straight lines; the built-in Cat / Fish / House examples are reliable fallbacks. Zoom the browser so the
+board, the predictions and the five neighbours fit on one screen.
+
+Verified 3 Dec 2026 on the full index (`real_backend_verification.json` and browser):
+* browser, examples: Cat → cat 99.7 % (5 cat neighbours, 0.93–0.94); Fish → fish 99.5 % (4 fish + 1 shark);
+  House → house 99.8 % (5 houses); about 100–140 ms server time per query in the page;
+* 1,035 validation drawings as canvas strokes to `/query`: classifier top-1 85.89 %, P@5 78.80 %; Anson's pygame
+  preprocessing through `/classify`: top-1 84.25 %, same label as the web path 96.33 %; 100/100 indexed sketches retrieve
+  themselves at rank 1; no failures. (The kNN/fused numbers in that file used the untuned server default, see §4.)

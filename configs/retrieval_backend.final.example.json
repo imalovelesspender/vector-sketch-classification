@@ -2,5 +2,6 @@
   "architecture": "stroke3_centered_xy_transformer",
   "device": "auto",
   "cors_origins": ["http://127.0.0.1:8787", "http://localhost:8787"],
+  "prediction_settings": "docs/experiments/retrieval_final_L8_D256/prediction_settings.json",
   "prediction": { "default_method": "classifier" }
 }

@@ -33,5 +33,8 @@ WEBPID=$!
 trap 'kill $API $WEBPID 2>/dev/null' EXIT INT TERM
 until curl -sf http://127.0.0.1:8000/health >/dev/null; do sleep 1; done
 curl -s http://127.0.0.1:8000/health; echo
+# warm-up: the first query after start-up or a long idle takes ~1 s (GPU kernels, index paging)
+for i in 1 2 3; do curl -s -o /dev/null -X POST http://127.0.0.1:8000/query -H 'content-type: application/json' \
+  -d '{"format":"points","strokes":[[[0,0],[60,0],[60,60],[0,60],[0,0]]],"k":5,"top_n":5,"include_strokes":true}'; done
 echo "Open: http://127.0.0.1:8787/?api=http://127.0.0.1:8000"
 wait $API
